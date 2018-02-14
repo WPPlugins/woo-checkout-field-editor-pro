@@ -51,11 +51,13 @@ class WC_Checkout_Field_Editor {
                         	<p><strong><i>WooCommerce Checkout Field Editor Pro</i></strong> premium version provides more features to design your checkout page.</p>
                             <ul>
                             	<li>12 field types available,<br/>(<i>Text, Hidden, Password, Textarea, Radio, Checkbox, Select, Multi-select, Date Picker, Time Picker, Heading, Label</i>).</li>
+                                <li>Conditionally display fields based on cart items and other field(s) values.</li>
+                                <li>Add an extra cost to the cart total based on field selection.</li>
                                 <li>Option to add more sections in addition to the core sections (billing, shipping and additional) in checkout page.</li>
                             </ul>
                         </td>
                         <td>
-                        	<a target="_blank" href="http://themehigh.com" class="">
+                        	<a target="_blank" href="https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/" class="">
                             	<img src="<?php echo plugins_url( '../assets/css/upgrade-btn.png', __FILE__ ); ?>" />
                             </a>
                         </td>
@@ -120,7 +122,7 @@ class WC_Checkout_Field_Editor {
 			$fields = $this->get_fields($type);
 			
 			foreach($fields as $name => $field){
-				if(!empty($field['custom'])){
+				if(isset($field['custom']) && $field['custom'] && isset($posted[$name])){
 					$value = wc_clean($posted[$name]);
 					if($value){
 						update_post_meta($order_id, $name, $value);
@@ -207,10 +209,10 @@ class WC_Checkout_Field_Editor {
                     <td>Class</td>
                     <td><input type="text" name="fclass" placeholder="Seperate classes with comma" style="width:250px;"/></td>
 				</tr>
-                <tr class="rowLabelClass">
+                <!--<tr class="rowLabelClass">
                     <td>Label Class</td>
                     <td><input type="text" name="flabelclass" placeholder="Seperate classes with comma" style="width:250px;"/></td>
-				</tr>                                   
+				</tr>-->                                   
                 <tr class="rowValidate">                    
                     <td>Validation</td>
                     <td>
@@ -300,10 +302,10 @@ class WC_Checkout_Field_Editor {
                     <td>Class</td>
                     <td><input type="text" name="fclass" placeholder="Seperate classes with comma" style="width:250px;"/></td>
 				</tr>
-                <tr class="rowLabelClass">
+                <!--<tr class="rowLabelClass">
                     <td>Label Class</td>
                     <td><input type="text" name="flabelclass" placeholder="Seperate classes with comma" style="width:250px;"/></td>
-				</tr>                                   
+				</tr>-->                                   
                 <tr class="rowValidate">                    
                     <td>Validation</td>
                     <td>
@@ -477,31 +479,31 @@ class WC_Checkout_Field_Editor {
 							$options['placeholder'] = '';
 						}
 												
-						if( isset( $options['options'] ) ) {
+						if( isset( $options['options'] ) && is_array($options['options']) ) {
 							$options['options'] = implode("|", $options['options']);
 						}else{
 							$options['options'] = '';
 						}
 						
-						if( isset( $options['class'] ) ) {
+						if( isset( $options['class'] ) && is_array($options['class']) ) {
 							$options['class'] = implode(",", $options['class']);
 						}else{
 							$options['class'] = '';
 						}
 						
-						if( isset( $options['label_class'] ) ) {
+						if( isset( $options['label_class'] ) && is_array($options['label_class']) ) {
 							$options['label_class'] = implode(",", $options['label_class']);
 						}else{
 							$options['label_class'] = '';
 						}
 						
-						if( isset( $options['validate'] ) ) {
+						if( isset( $options['validate'] ) && is_array($options['validate']) ) {
 							$options['validate'] = implode(",", $options['validate']);
 						}else{
 							$options['validate'] = '';
 						}
 												
-						if ( !isset( $options['required'] ) || $options['required'] == 1 ) {
+						if ( isset( $options['required'] ) && $options['required'] == 1 ) {
 							$options['required'] = '1';
 						} else {
 							$options['required'] = '0';
@@ -664,7 +666,7 @@ class WC_Checkout_Field_Editor {
 			$fields[$name]['type']    	  = empty( $f_types[$i] ) ? $o_type : wc_clean( $f_types[$i] );
 			$fields[$name]['label']   	  = empty( $f_labels[$i] ) ? '' : wp_kses_post( trim( stripslashes( $f_labels[$i] ) ) );
 			$fields[$name]['placeholder'] = empty( $f_placeholder[$i] ) ? '' : wc_clean( stripslashes( $f_placeholder[$i] ) );
-			$fields[$name]['options'] 	  = empty( $f_options[$i] ) ? array() : array_map( 'wc_clean', explode( '|', $f_options[$i] ) );
+			$fields[$name]['options'] 	  = empty( $f_options[$i] ) ? array() : array_map( 'wc_clean', explode( '|', trim(stripslashes($f_options[$i])) ) );
 			
 			$fields[$name]['class'] 	  = empty( $f_class[$i] ) ? array() : array_map( 'wc_clean', explode( ',', $f_class[$i] ) );
 			$fields[$name]['label_class'] = empty( $f_label_class[$i] ) ? array() : array_map( 'wc_clean', explode( ',', $f_label_class[$i] ) );
@@ -704,45 +706,5 @@ class WC_Checkout_Field_Editor {
 			echo '<div class="error"><p> ' . __( 'Your changes were not saved due to an error (or you made none!).', 'thwcfd' ) . '</p></div>';
 		}
 	}
-	
-	/*
-	function get_woocommerce_checkout_fields(){
-		$billing = array(
-				'billing_first_name', 
-				'billing_last_name', 
-				'billing_company', 
-				'billing_address_1', 
-				'billing_address_2', 
-				'billing_city', 
-				'billing_postcode', 
-				'billing_country', 
-				'billing_state', 
-				'billing_email', 
-				'billing_phone'
-			);
-		$shipping = array(
-				'shipping_first_name', 
-				'shipping_last_name', 
-				'shipping_company', 
-				'shipping_address_1', 
-				'shipping_address_2', 
-				'shipping_city', 
-				'shipping_postcode', 
-				'shipping_country', 
-				'shipping_state', 
-			);
-		$account = array(
-				'account_username', 
-				'account_password', 
-				'account_password-2', 
-			);
-		$order = array(
-				'order_comments', 
-			);
-	}
-	
-	function get_properties(){
-		$properties = array('type', 'label', 'placeholder', 'class', 'required', 'clear', 'label_class', 'options');
-	}
-	*/
+
 }

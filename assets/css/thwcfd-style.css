@@ -144,3 +144,7 @@ h1.nav-tab-wrapper, h2.nav-tab-wrapper, h3.nav-tab-wrapper {
     padding-bottom: 0px;
     padding-left: 10px;
 }
+
+/*.select2-drop {
+    z-index: 999999!important;
+}*/
