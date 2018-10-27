@@ -636,6 +636,7 @@ class WC_Checkout_Field_Editor {
 		for ( $i = 0; $i <= $max; $i ++ ) {
 			$name     = empty( $f_names[$i] ) ? '' : urldecode( sanitize_title( wc_clean( stripslashes( $f_names[$i] ) ) ) );
 			$new_name = empty( $f_names_new[$i] ) ? '' : urldecode( sanitize_title( wc_clean( stripslashes( $f_names_new[$i] ) ) ) );
+			$allow_override = apply_filters('thwcfd_allow_default_field_override_'.$new_name, false);
 			
 			if(!empty($f_deleted[$i]) && $f_deleted[$i] == 1){
 				unset( $fields[$name] );
@@ -643,7 +644,7 @@ class WC_Checkout_Field_Editor {
 			}
 						
 			// Check reserved names
-			if($this->is_reserved_field_name( $new_name )){
+			if($this->is_reserved_field_name( $new_name ) && !$allow_override){
 				continue;
 			}
 						
