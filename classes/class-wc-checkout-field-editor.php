@@ -20,6 +20,12 @@ class WC_Checkout_Field_Editor {
 		add_action('admin_menu', array($this, 'admin_menu'));
 		add_filter('woocommerce_screen_ids', array($this, 'add_screen_id'));
 		add_filter('plugin_action_links_'.TH_WCFD_BASE_NAME, array($this, 'add_settings_link'));
+
+		// Show in order details page
+		add_action('woocommerce_admin_order_data_after_order_details', array($this, 'order_data_after_order_details'), 20, 1);
+		add_action('woocommerce_admin_order_data_after_billing_address', array($this, 'order_data_after_billing_address'), 20, 1);
+		add_action('woocommerce_admin_order_data_after_shipping_address', array($this, 'order_data_after_shipping_address'), 20, 1);
+
 		add_action('woocommerce_checkout_update_order_meta', array($this, 'save_data'), 10, 2);
 	}
 	
@@ -27,7 +33,7 @@ class WC_Checkout_Field_Editor {
 	 * menu function.
 	 */
 	public function admin_menu() {
-		$this->screen_id = add_submenu_page('woocommerce', __('WooCommerce Checkout Form Designer', 'thwcfd'), __('Checkout Form', 'thwcfd'), 
+		$this->screen_id = add_submenu_page('woocommerce', __('WooCommerce Checkout Form Designer', 'woo-checkout-field-editor-pro'), __('Checkout Form', 'woo-checkout-field-editor-pro'), 
 		'manage_woocommerce', 'checkout_form_designer', array($this, 'the_designer'));
 
 		add_action('admin_print_scripts-'. $this->screen_id, array($this, 'enqueue_admin_scripts'));
@@ -38,13 +44,13 @@ class WC_Checkout_Field_Editor {
 	 */
 	public function add_screen_id($ids){
 		$ids[] = 'woocommerce_page_checkout_form_designer';
-		$ids[] = strtolower(__('WooCommerce', 'thwcfd')) .'_page_checkout_form_designer';
+		$ids[] = strtolower(__('WooCommerce', 'woo-checkout-field-editor-pro')) .'_page_checkout_form_designer';
 
 		return $ids;
 	}
 	
 	public function add_settings_link($links) {
-		$settings_link = '<a href="'.admin_url('admin.php?page=checkout_form_designer').'">'. __('Settings') .'</a>';
+		$settings_link = '<a href="'.admin_url('admin.php?page=checkout_form_designer').'">'. __('Settings', 'woo-checkout-field-editor-pro') .'</a>';
 		array_unshift($links, $settings_link);
 		return $links;
 	}
@@ -93,7 +99,7 @@ class WC_Checkout_Field_Editor {
 		delete_option('wc_fields_billing');
 		delete_option('wc_fields_shipping');
 		delete_option('wc_fields_additional');
-		echo '<div class="updated"><p>'. __('SUCCESS: Checkout fields successfully reset', 'thwcfd') .'</p></div>';
+		echo '<div class="updated"><p>'. __('SUCCESS: Checkout fields successfully reset', 'woo-checkout-field-editor-pro') .'</p></div>';
 	}
 	
 	public function is_reserved_field_name( $field_name ){
@@ -118,6 +124,72 @@ class WC_Checkout_Field_Editor {
 			return true;
 		}
 		return false;
+	}
+
+	public function is_valid_field($field){
+		$return = false;
+		if(is_array($field)){
+			$return = true;
+		}
+		return $return;
+	}
+
+	public function is_enabled($field){
+		$return = false;
+		if(isset($field['enabled']) && $field['enabled']){
+			$return = true;
+		}
+		return $return;
+	}
+
+	public function is_custom_field($field){
+		$return = false;
+		if(isset($field['custom']) && $field['custom']){
+			$return = true;
+		}
+		return $return;
+	}
+
+	public function display_fields_in_admin_order($order, $fields, $prefix_html = ''){
+		if(is_array($fields)){
+			$html = '';
+			
+			$order_id = false;
+			if(thwcfd_woocommerce_version_check()){
+				$order_id = $order->get_id();	
+			}else{
+				$order_id = $order->id;
+			}
+		
+			foreach($fields as $name => $field){
+				if($this->is_valid_field($field) && $this->is_custom_field($field) && $this->is_enabled($field) && $field['show_in_order']){
+					$value = get_post_meta( $order_id, $name, true );
+					if(!empty($value)){
+						$label = !empty($field['label']) ? __( $field['label'], 'woo-checkout-field-editor-pro' ) : $name;
+						$html .= '<p><strong>'. $label .':</strong><br/> '. wptexturize($value) .'</p>';									
+					}
+				}
+			}
+
+			if($html){
+				echo $prefix_html.$html;	
+			}
+		}
+	}
+
+	public function order_data_after_order_details($order){
+		$fields = $this->get_fields('additional');
+		$this->display_fields_in_admin_order($order, $fields, '<p>&nbsp;</p>');
+	}
+
+	public function order_data_after_billing_address($order){
+		$fields = $this->get_fields('billing');
+		$this->display_fields_in_admin_order($order, $fields, '');
+	}
+
+	public function order_data_after_shipping_address($order){
+		$fields = $this->get_fields('shipping');
+		$this->display_fields_in_admin_order($order, $fields, '');
 	}
 	
 	/**
@@ -387,7 +459,7 @@ class WC_Checkout_Field_Editor {
 				$active = ( $key == $section ) ? 'current' : '';
 				$url = 'admin.php?page=checkout_form_designer&tab=fields&section='.$key;
 				echo '<li>';
-				echo '<a href="'.admin_url($url).'" class="'.$active.'" >'.ucwords($key).' '.__('Fields', 'thwcfd').'</a>';
+				echo '<a href="'.admin_url($url).'" class="'.$active.'" >'.ucwords($key).' '.__('Fields', 'woo-checkout-field-editor-pro').'</a>';
 				echo ($size > $i) ? ' | ' : '';
 				echo '</li>';				
 			}
@@ -428,14 +500,14 @@ class WC_Checkout_Field_Editor {
 	public function render_actions_row($section){
 		?>
         <th colspan="6">
-            <button type="button" class="button button-primary" onclick="openNewFieldForm('<?php echo $section; ?>')"><?php _e( '+ Add field', 'thwcfd' ); ?></button>
-            <button type="button" class="button" onclick="removeSelectedFields()"><?php _e( 'Remove', 'thwcfd' ); ?></button>
-            <button type="button" class="button" onclick="enableSelectedFields()"><?php _e( 'Enable', 'thwcfd' ); ?></button>
-            <button type="button" class="button" onclick="disableSelectedFields()"><?php _e( 'Disable', 'thwcfd' ); ?></button>
+            <button type="button" class="button button-primary" onclick="openNewFieldForm('<?php echo $section; ?>')">+ <?php _e( 'Add field', 'woo-checkout-field-editor-pro' ); ?></button>
+            <button type="button" class="button" onclick="removeSelectedFields()"><?php _e( 'Remove', 'woo-checkout-field-editor-pro' ); ?></button>
+            <button type="button" class="button" onclick="enableSelectedFields()"><?php _e( 'Enable', 'woo-checkout-field-editor-pro' ); ?></button>
+            <button type="button" class="button" onclick="disableSelectedFields()"><?php _e( 'Disable', 'woo-checkout-field-editor-pro' ); ?></button>
         </th>
         <th colspan="4">
-        	<input type="submit" name="save_fields" class="button-primary" value="<?php _e( 'Save changes', 'thwcfd' ) ?>" style="float:right" />
-            <input type="submit" name="reset_fields" class="button" value="<?php _e( 'Reset to default fields', 'thwcfd' ) ?>" style="float:right; margin-right: 5px;" 
+        	<input type="submit" name="save_fields" class="button-primary" value="<?php _e( 'Save changes', 'woo-checkout-field-editor-pro' ) ?>" style="float:right" />
+            <input type="submit" name="reset_fields" class="button" value="<?php _e( 'Reset to default fields', 'woo-checkout-field-editor-pro' ) ?>" style="float:right; margin-right: 5px;" 
 			onclick="return confirm('Are you sure you want to reset to default fields? all your changes will be deleted.');"/>
         </th>  
     	<?php 
@@ -586,7 +658,7 @@ class WC_Checkout_Field_Editor {
                             <td class="td_enabled status"><?php echo($options['enabled'] == 1 ? '<span class="dashicons dashicons-yes tips" data-tip="Yes"></span>' : '-' ) ?></td>
                             <td class="td_edit">
                             	<button type="button" class="f_edit_btn" <?php echo($options['enabled'] == 1 ? '' : 'disabled') ?> 
-                                onclick="openEditFieldForm(this,<?php echo $i; ?>)"><?php _e( 'Edit', 'thwcfd' ); ?></button>
+                                onclick="openEditFieldForm(this,<?php echo $i; ?>)"><?php _e( 'Edit', 'woo-checkout-field-editor-pro' ); ?></button>
                             </td>
                     	</tr>
                     <?php $i++; endforeach; ?>
@@ -714,9 +786,9 @@ class WC_Checkout_Field_Editor {
 		$result = update_option( 'wc_fields_' . $section, $fields );
 
 		if ( $result == true ) {
-			echo '<div class="updated"><p>' . __( 'Your changes were saved.', 'thwcfd' ) . '</p></div>';
+			echo '<div class="updated"><p>' . __( 'Your changes were saved.', 'woo-checkout-field-editor-pro' ) . '</p></div>';
 		} else {
-			echo '<div class="error"><p> ' . __( 'Your changes were not saved due to an error (or you made none!).', 'thwcfd' ) . '</p></div>';
+			echo '<div class="error"><p> ' . __( 'Your changes were not saved due to an error (or you made none!).', 'woo-checkout-field-editor-pro' ) . '</p></div>';
 		}
 	}
 

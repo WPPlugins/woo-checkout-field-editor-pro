@@ -3,13 +3,13 @@
  * Plugin Name: Checkout Field Editor for WooCommerce
  * Description: Customize WooCommerce checkout fields(Add, Edit, Delete and re-arrange fields).
  * Author:      ThemeHiGH
- * Version:     1.3.2
+ * Version:     1.3.3
  * Author URI:  https://www.themehigh.com
  * Plugin URI:  https://www.themehigh.com
- * Text Domain: thwcfd
+ * Text Domain: woo-checkout-field-editor-pro
  * Domain Path: /languages
  * WC requires at least: 3.0.0
- * WC tested up to: 3.6.4
+ * WC tested up to: 3.6.5
  */
  
 if(!defined( 'ABSPATH' )) exit;
@@ -25,7 +25,12 @@ if (!function_exists('is_woocommerce_active')){
 }
 
 if(is_woocommerce_active()) {
-	load_plugin_textdomain( 'thwcfd', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+	function thwcfd_load_plugin_textdomain(){
+		$locale = apply_filters('plugin_locale', get_locale(), 'woo-checkout-field-editor-pro');
+	
+		load_textdomain('woo-checkout-field-editor-pro', WP_LANG_DIR.'/woo-checkout-field-editor-pro/woo-checkout-field-editor-pro-'.$locale.'.mo');
+		load_plugin_textdomain('woo-checkout-field-editor-pro', false, dirname(TH_WCFD_BASE_NAME) . '/languages/');
+	}
 
 	/**
 	 * woocommerce_init_checkout_field_editor function.
@@ -38,6 +43,8 @@ if(is_woocommerce_active()) {
 		!defined('TH_WCFD_BASE_NAME') && define('TH_WCFD_BASE_NAME', plugin_basename( __FILE__ ));
 		!defined('TH_WCFD_URL') && define('TH_WCFD_URL', plugins_url( '/', __FILE__ ));
 		!defined('TH_WCFD_ASSETS_URL') && define('TH_WCFD_ASSETS_URL', TH_WCFD_URL . 'assets/');
+
+		thwcfd_load_plugin_textdomain();
 
 		if(!class_exists('WC_Checkout_Field_Editor')){
 			require_once('classes/class-wc-checkout-field-editor.php');
@@ -414,7 +421,7 @@ if(is_woocommerce_active()) {
 					$value = get_post_meta($order_id, $name, true);
 					
 					if(!empty($value)){
-						$label = isset($options['label']) && !empty($options['label']) ? __( $options['label'], 'woocommerce' ) : $name;
+						$label = isset($options['label']) && !empty($options['label']) ? __( $options['label'], 'woo-checkout-field-editor-pro' ) : $name;
 						
 						if(is_account_page()){
 							if(apply_filters( 'thwcfd_view_order_customer_details_table_view', true )){
