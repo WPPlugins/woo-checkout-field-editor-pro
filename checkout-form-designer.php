@@ -3,7 +3,7 @@
  * Plugin Name: Checkout Field Editor for WooCommerce
  * Description: Customize WooCommerce checkout fields(Add, Edit, Delete and re-arrange fields).
  * Author:      ThemeHiGH
- * Version:     1.3.3
+ * Version:     1.3.4
  * Author URI:  https://www.themehigh.com
  * Plugin URI:  https://www.themehigh.com
  * Text Domain: woo-checkout-field-editor-pro
@@ -39,7 +39,7 @@ if(is_woocommerce_active()) {
 		global $supress_field_modification;
 		$supress_field_modification = false;
 		
-		define('TH_WCFD_VERSION', '1.3.2');
+		define('TH_WCFD_VERSION', '1.3.4');
 		!defined('TH_WCFD_BASE_NAME') && define('TH_WCFD_BASE_NAME', plugin_basename( __FILE__ ));
 		!defined('TH_WCFD_URL') && define('TH_WCFD_URL', plugins_url( '/', __FILE__ ));
 		!defined('TH_WCFD_ASSETS_URL') && define('TH_WCFD_ASSETS_URL', TH_WCFD_URL . 'assets/');
@@ -323,6 +323,14 @@ if(is_woocommerce_active()) {
 						if(apply_filters('thwcfd_enable_select2_for_select_fields', true)){
 							$new_field['input_class'][] = 'thwcfd-enhanced-select';
 						}
+
+						if(isset($new_field['options']) && is_array($new_field['options'])){
+							$options = array();
+							foreach($new_field['options'] as $key => $value) {
+								$options[$key] = __($value, 'woo-checkout-field-editor-pro');
+							}
+							$new_field['options'] = $options;
+						}
 					}
 										
 					$new_field['order'] = isset($field['order']) && is_numeric($field['order']) ? $field['order'] : 0;
@@ -333,10 +341,10 @@ if(is_woocommerce_active()) {
 					}
 					
 					if(isset($new_field['label'])){
-						$new_field['label'] = __($new_field['label'], 'woocommerce');
+						$new_field['label'] = thwcfd__t($new_field['label']); //__($new_field['label'], 'woocommerce');
 					}
 					if(isset($new_field['placeholder'])){
-						$new_field['placeholder'] = __($new_field['placeholder'], 'woocommerce');
+						$new_field['placeholder'] = thwcfd__t($new_field['placeholder']); //__($new_field['placeholder'], 'woocommerce');
 					}
 					
 					$fields[$name] = $new_field;
@@ -378,7 +386,7 @@ if(is_woocommerce_active()) {
 					$label = esc_attr($label);
 					
 					$custom_field = array();
-					$custom_field['label'] = $label;
+					$custom_field['label'] = thwcfd__t($label);
 					$custom_field['value'] = $value;
 					
 					$custom_fields[$key] = $custom_field;
@@ -458,6 +466,27 @@ if(is_woocommerce_active()) {
 	/*****************************************
 	 ----- Display Field Values - END --------
 	 *****************************************/
+
+	function thwcfd__t($text){
+		if(!empty($text)){	
+			$otext = $text;						
+			$text = __($text, 'woo-checkout-field-editor-pro');	
+			if($text === $otext){
+				$text = __($text, 'woocommerce');
+			}
+		}
+		return $text;
+	}
+	function thwcfd_et($text){
+		if(!empty($text)){	
+			$otext = $text;						
+			$text = __($text, 'woo-checkout-field-editor-pro');	
+			if($text === $otext){
+				$text = __($text, 'woocommerce');
+			}
+		}
+		echo $text;
+	}
 
 	function thwcfd_woo_version_check( $version = '3.0' ) {
 	  	if(function_exists( 'is_woocommerce_active' ) && is_woocommerce_active() ) {

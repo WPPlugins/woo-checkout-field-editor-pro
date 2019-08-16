@@ -243,8 +243,8 @@ class WC_Checkout_Field_Editor {
 	
 	public function get_field_types(){
 		return array(
-			'text' => 'Text',
-			'select' => 'Select',				
+			'text'   => __('Text', 'woo-checkout-field-editor-pro'),
+			'select' => __('Select', 'woo-checkout-field-editor-pro'),				
 		);
 	}
 
@@ -261,7 +261,7 @@ class WC_Checkout_Field_Editor {
                 	<td colspan="2" class="err_msgs"></td>
 				</tr>
             	<tr>                    
-                	<td width="40%">Type</td>
+                	<td width="40%"><?php _e('Type', 'woo-checkout-field-editor-pro'); ?></td>
                     <td>
                     	<select name="ftype" style="width:150px;" onchange="fieldTypeChangeListner(this)">
                         <?php foreach($field_types as $value=>$label){ ?>
@@ -271,38 +271,38 @@ class WC_Checkout_Field_Editor {
                     </td>
 				</tr>
             	<tr>                
-                	<td>Name</td>
+                	<td><?php _e('Name', 'woo-checkout-field-editor-pro'); ?></td>
                     <td><input type="text" name="fname" style="width:250px;"/></td>
 				</tr>                
                 <tr>
-                    <td>Label</td>
+                    <td><?php _e('Label', 'woo-checkout-field-editor-pro'); ?></td>
                     <td><input type="text" name="flabel" style="width:250px;"/></td>
 				</tr>
                 <tr class="rowPlaceholder">                    
-                    <td>Placeholder</td>
+                    <td><?php _e('Placeholder', 'woo-checkout-field-editor-pro'); ?></td>
                     <td><input type="text" name="fplaceholder" style="width:250px;"/></td>
 				</tr>
                 <tr class="rowOptions">                    
-                    <td>Options</td>
-                    <td><input type="text" name="foptions" placeholder="Seperate options with pipe(|)" style="width:250px;"/></td>
+                    <td><?php _e('Options', 'woo-checkout-field-editor-pro'); ?></td>
+                    <td><input type="text" name="foptions" placeholder="<?php _e('Seperate options with pipe', 'woo-checkout-field-editor-pro'); ?>(|)" style="width:250px;"/></td>
 				</tr>
                 <tr class="rowClass">
-                    <td>Class</td>
-                    <td><input type="text" name="fclass" placeholder="Seperate classes with comma" style="width:250px;"/></td>
+                    <td><?php _e('Class', 'woo-checkout-field-editor-pro'); ?></td>
+                    <td><input type="text" name="fclass" placeholder="<?php _e('Seperate classes with comma', 'woo-checkout-field-editor-pro'); ?>" style="width:250px;"/></td>
 				</tr>
                 <!--<tr class="rowLabelClass">
                     <td>Label Class</td>
                     <td><input type="text" name="flabelclass" placeholder="Seperate classes with comma" style="width:250px;"/></td>
 				</tr>-->                                   
                 <tr class="rowValidate">                    
-                    <td>Validation</td>
+                    <td><?php _e('Validation', 'woo-checkout-field-editor-pro'); ?></td>
                     <td>
-                    	<select multiple="multiple" name="fvalidate" placeholder="Select validations" class="thwcfd-enhanced-multi-select" 
+                    	<select multiple="multiple" name="fvalidate" placeholder="<?php _e('Select validations', 'woo-checkout-field-editor-pro'); ?>" class="thwcfd-enhanced-multi-select" 
                         style="width: 250px; height:30px;">
-                            <option value="email">Email</option>
-                            <option value="phone">Phone</option>
-                            <option value="postcode">Postcode</option>
-                            <option value="state">State</option>
+                            <option value="email"><?php _e('Email', 'woo-checkout-field-editor-pro'); ?></option>
+                            <option value="phone"><?php _e('Phone', 'woo-checkout-field-editor-pro'); ?></option>
+                            <option value="postcode"><?php _e('Postcode', 'woo-checkout-field-editor-pro'); ?></option>
+                            <option value="state"><?php _e('State', 'woo-checkout-field-editor-pro'); ?></option>
                         </select>
                     </td>
 				</tr>  
@@ -310,27 +310,27 @@ class WC_Checkout_Field_Editor {
                 	<td>&nbsp;</td>                     
                     <td>                    	
                     	<input type="checkbox" name="frequired" value="yes" checked/>
-                        <label>Required</label><br/>
+                        <label><?php _e('Required', 'woo-checkout-field-editor-pro'); ?></label><br/>
                                                 
                     	<input type="checkbox" name="fclearRow" value="yes" checked/>
-                        <label>Clear Row</label><br/>
+                        <label><?php _e('Clear Row', 'woo-checkout-field-editor-pro'); ?></label><br/>
                                                 
                     	<input type="checkbox" name="fenabled" value="yes" checked/>
-                        <label>Enabled</label>
+                        <label><?php _e('Enabled', 'woo-checkout-field-editor-pro'); ?></label>
                     </td>
                 </tr>      
                 <tr class="rowShowInEmail"> 
                 	<td>&nbsp;</td>                   
                     <td>                    	
                     	<input type="checkbox" name="fshowinemail" value="email" checked/>
-                        <label>Display in Emails</label>
+                        <label><?php _e('Display in Emails', 'woo-checkout-field-editor-pro'); ?></label>
                     </td>
                 </tr> 
                 <tr class="rowShowInOrder"> 
                 	<td>&nbsp;</td>                   
                     <td>                    	
                     	<input type="checkbox" name="fshowinorder" value="order-review" checked/>
-                        <label>Display in Order Detail Pages</label>
+                        <label><?php _e('Display in Order Detail Pages', 'woo-checkout-field-editor-pro'); ?></label>
                     </td>
             	</tr>                           
             </table>
@@ -352,7 +352,7 @@ class WC_Checkout_Field_Editor {
                 	<td colspan="2" class="err_msgs"></td>
 				</tr>
             	<tr>                
-                	<td width="40%">Name</td>
+                	<td width="40%"><?php _e('Name', 'woo-checkout-field-editor-pro'); ?></td>
                     <td>
                     	<input type="hidden" name="rowId"/>
                     	<input type="hidden" name="fname"/>
@@ -360,7 +360,7 @@ class WC_Checkout_Field_Editor {
                     </td>
 				</tr>
                 <tr>                   
-                    <td>Type</td>
+                    <td><?php _e('Type', 'woo-checkout-field-editor-pro'); ?></td>
                     <td>
                     	<select name="ftype" style="width:150px;" onchange="fieldTypeChangeListner(this)">
                         <?php foreach($field_types as $value=>$label){ ?>
@@ -370,20 +370,20 @@ class WC_Checkout_Field_Editor {
                     </td>
 				</tr>                
                 <tr>
-                    <td>Label</td>
+                    <td><?php _e('Label', 'woo-checkout-field-editor-pro'); ?></td>
                     <td><input type="text" name="flabel" style="width:250px;"/></td>
 				</tr>
                 <tr class="rowPlaceholder">                    
-                    <td>Placeholder</td>
+                    <td><?php _e('Placeholder', 'woo-checkout-field-editor-pro'); ?></td>
                     <td><input type="text" name="fplaceholder" style="width:250px;"/></td>
 				</tr>
                 <tr class="rowOptions">                    
-                    <td>Options</td>
-                    <td><input type="text" name="foptions" placeholder="Seperate options with pipe(|)" style="width:250px;"/></td>
+                    <td><?php _e('Options', 'woo-checkout-field-editor-pro'); ?></td>
+                    <td><input type="text" name="foptions" placeholder="<?php _e('Seperate options with pipe', 'woo-checkout-field-editor-pro'); ?>(|)" style="width:250px;"/></td>
 				</tr>                
                 <tr class="rowClass">
-                    <td>Class</td>
-                    <td><input type="text" name="fclass" placeholder="Seperate classes with comma" style="width:250px;"/></td>
+                    <td><?php _e('Class', 'woo-checkout-field-editor-pro'); ?></td>
+                    <td><input type="text" name="fclass" placeholder="<?php _e('Seperate classes with comma', 'woo-checkout-field-editor-pro'); ?>" style="width:250px;"/></td>
 				</tr>
                 <!--<tr class="rowLabelClass">
                     <td>Label Class</td>
@@ -392,12 +392,12 @@ class WC_Checkout_Field_Editor {
                 <tr class="rowValidate">                    
                     <td>Validation</td>
                     <td>
-                    	<select multiple="multiple" name="fvalidate" placeholder="Select validations" class="thwcfd-enhanced-multi-select" 
+                    	<select multiple="multiple" name="fvalidate" placeholder="<?php _e('Select validations', 'woo-checkout-field-editor-pro'); ?>" class="thwcfd-enhanced-multi-select" 
                         style="width: 250px; height:30px;">
-                            <option value="email">Email</option>
-                            <option value="phone">Phone</option>
-                            <option value="postcode">Postcode</option>
-                            <option value="state">State</option>
+                            <option value="email"><?php _e('Email', 'woo-checkout-field-editor-pro'); ?></option>
+                            <option value="phone"><?php _e('Phone', 'woo-checkout-field-editor-pro'); ?></option>
+                            <option value="postcode"><?php _e('Postcode', 'woo-checkout-field-editor-pro'); ?></option>
+                            <option value="state"><?php _e('State', 'woo-checkout-field-editor-pro'); ?></option>
                         </select>
                     </td>
 				</tr>  
@@ -405,27 +405,27 @@ class WC_Checkout_Field_Editor {
                 	<td>&nbsp;</td>                     
                     <td>                    	
                     	<input type="checkbox" name="frequired" value="yes" checked/>
-                        <label>Required</label><br/>
+                        <label><?php _e('Required', 'woo-checkout-field-editor-pro'); ?></label><br/>
                                                 
                     	<input type="checkbox" name="fclearRow" value="yes" checked/>
-                        <label>Clear Row</label><br/>
+                        <label><?php _e('Clear Row', 'woo-checkout-field-editor-pro'); ?></label><br/>
                                                 
                     	<input type="checkbox" name="fenabled" value="yes" checked/>
-                        <label>Enabled</label>
+                        <label><?php _e('Enabled', 'woo-checkout-field-editor-pro'); ?></label>
                     </td>                    
                 </tr>  
                 <tr class="rowShowInEmail"> 
                 	<td>&nbsp;</td>                   
                     <td>                    	
                     	<input type="checkbox" name="fshowinemail" value="email" checked/>
-                        <label>Display in Emails</label>
+                        <label><?php _e('Display in Emails', 'woo-checkout-field-editor-pro'); ?></label>
                     </td>
                 </tr> 
                 <tr class="rowShowInOrder"> 
                 	<td>&nbsp;</td>                   
                     <td>                    	
                     	<input type="checkbox" name="fshowinorder" value="order-review" checked/>
-                        <label>Display in Order Detail Pages</label>
+                        <label><?php _e('Display in Order Detail Pages', 'woo-checkout-field-editor-pro'); ?></label>
                     </td>
                 </tr> 
             </table>
@@ -435,7 +435,7 @@ class WC_Checkout_Field_Editor {
 	}
 	
 	public function render_tabs_and_sections(){
-		$tabs = array( 'fields' => 'Checkout Fields' );
+		$tabs = array( 'fields' => __('Checkout Fields', 'woo-checkout-field-editor-pro') );
 		$tab  = isset( $_GET['tab'] ) ? esc_attr( $_GET['tab'] ) : 'fields';
 		
 		$sections = ''; $section  = '';
@@ -486,14 +486,14 @@ class WC_Checkout_Field_Editor {
 		?>
 		<th class="sort"></th>
 		<th class="check-column"><input type="checkbox" style="margin:0px 4px -1px -1px;" onclick="thwcfdSelectAllCheckoutFields(this)"/></th>
-		<th class="name">Name</th>
-		<th class="id">Type</th>
-		<th>Label</th>
-		<th>Placeholder</th>
-		<th>Validation Rules</th>
-        <th class="status">Required</th>
-		<th class="status">Enabled</th>	
-        <th class="status">Edit</th>	
+		<th class="name"><?php _e('Name', 'woo-checkout-field-editor-pro'); ?></th>
+		<th class="id"><?php _e('Type', 'woo-checkout-field-editor-pro'); ?></th>
+		<th><?php _e('Label', 'woo-checkout-field-editor-pro'); ?></th>
+		<th><?php _e('Placeholder', 'woo-checkout-field-editor-pro'); ?></th>
+		<th><?php _e('Validation Rules', 'woo-checkout-field-editor-pro'); ?></th>
+        <th class="status"><?php _e('Required', 'woo-checkout-field-editor-pro'); ?></th>
+		<th class="status"><?php _e('Enabled', 'woo-checkout-field-editor-pro'); ?></th>	
+        <th class="status"><?php _e('Edit', 'woo-checkout-field-editor-pro'); ?></th>	
         <?php
 	}
 	
@@ -651,8 +651,8 @@ class WC_Checkout_Field_Editor {
                             <td class="td_select"><input type="checkbox" name="select_field"/></td>
                             <td class="td_name"><?php echo esc_attr( $name ); ?></td>
                             <td class="td_type"><?php echo $options['type']; ?></td>
-                            <td class="td_label"><?php echo $options['label']; ?></td>
-                            <td class="td_placeholder"><?php echo $options['placeholder']; ?></td>
+                            <td class="td_label"><?php thwcfd_et($options['label']); ?></td>
+                            <td class="td_placeholder"><?php thwcfd_et( $options['placeholder']); ?></td>
                             <td class="td_validate"><?php echo $options['validate']; ?></td>
                             <td class="td_required status"><?php echo($options['required'] == 1 ? '<span class="dashicons dashicons-yes tips" data-tip="Yes"></span>' : '-' ) ?></td>
                             <td class="td_enabled status"><?php echo($options['enabled'] == 1 ? '<span class="dashicons dashicons-yes tips" data-tip="Yes"></span>' : '-' ) ?></td>
@@ -778,8 +778,8 @@ class WC_Checkout_Field_Editor {
 				$fields[$name]['custom'] = false;
 			}
 			
-			$fields[$name]['label']   	  = __($fields[$name]['label'], 'woocommerce');
-			$fields[$name]['placeholder'] = __($fields[$name]['placeholder'], 'woocommerce');
+			//$fields[$name]['label']   	  = __($fields[$name]['label'], 'woocommerce');
+			//$fields[$name]['placeholder'] = __($fields[$name]['placeholder'], 'woocommerce');
 		}
 		
 		uasort( $fields, array( $this, 'sort_fields_by_order' ) );

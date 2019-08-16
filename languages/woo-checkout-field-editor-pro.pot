@@ -77,3 +77,82 @@ msgstr ""
 msgid "Customize WooCommerce checkout fields(Add, Edit, Delete and re-arrange fields)."
 msgstr ""
 
+#: classes/class-wc-checkout-field-editor.php:489
+msgid "Name"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:490
+msgid "Type"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:491
+msgid "Label"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:492
+msgid "Placeholder"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:493
+msgid "Validation Rules"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:494
+msgid "Required"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:495
+msgid "Enabled"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:290
+msgid "Class"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:298
+msgid "Validation"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:316
+msgid "Clear Row"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:326
+msgid "Display in Emails"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:333
+msgid "Display in Order Detail Pages"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:257
+msgid "New Checkout Field"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:246
+msgid "Text"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:247
+msgid "Select"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:303
+msgid "Phone"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:302
+msgid "Email"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:304
+msgid "Postcode"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:305
+msgid "State"
+msgstr ""
+
+#: classes/class-wc-checkout-field-editor.php:438
+msgid "Checkout Fields"
+msgstr ""
