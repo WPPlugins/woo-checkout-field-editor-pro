@@ -174,11 +174,11 @@ class THWCFD_Utils {
 			foreach($options_arr as $option){
 				$okey = isset($option['key']) ? $option['key'] : '';
 				$otext = isset($option['text']) ? $option['text'] : '';
-				$okey = $okey ? $okey : $otext;
+				//$okey = $okey ? $okey : $otext;
 
-				if($okey && $otext){
+				//if($okey || $otext){
 					$options[$okey] = $otext;
-				}
+				//}
 			}
 		}
 		return $options;
@@ -190,12 +190,12 @@ class THWCFD_Utils {
 			$options_arr = array();
 
 			foreach($options as $okey => $otext){
-				$okey = $okey ? $okey : $otext;
+				//$okey = $okey ? $okey : $otext;
 
-				if($okey && $otext){
+				//if($okey && $otext){
 					array_push($options_arr, array("key" => $okey, "text" => $otext));
 					//array_push($options_arr, array("key" => esc_attr($okey), "text" => esc_attr($otext)));
-				}
+				//}
 			}
 
 			$options_json = json_encode($options_arr);
@@ -267,7 +267,7 @@ class THWCFD_Utils {
 	  	return false;
 	}
 
-	public function is_blank($value) {
+	public static function is_blank($value) {
 		return empty($value) && !is_numeric($value);
 	}
 
