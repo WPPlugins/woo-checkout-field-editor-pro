@@ -16,7 +16,10 @@ class THWCFD_Settings {
 	}
 	
 	public function enqueue_styles_and_scripts($hook) {
-		if(strpos($hook, 'woocommerce_page_checkout_form_designer') === false) {
+		/*if(strpos($hook, 'woocommerce_page_checkout_form_designer') === false) {
+			return;
+		}*/
+		if(strpos($hook, 'page_checkout_form_designer') === false) {
 			return;
 		}
 
@@ -79,7 +82,7 @@ class THWCFD_Settings {
                         </td>
                         <td>
                         	<a target="_blank" href="https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/">
-                            	<img src="<?php echo THWCFD_ASSETS_URL ?>/css/upgrade-btn.png" />
+                            	<img src="<?php echo THWCFD_ASSETS_URL ?>css/upgrade-btn.png" />
                             </a>
                         </td>
                     </tr>

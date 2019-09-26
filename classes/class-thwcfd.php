@@ -58,11 +58,11 @@ class THWCFD {
 	}
 
 	private function define_public_hooks() {
-		if(!is_admin() || (defined( 'DOING_AJAX' ) && DOING_AJAX)){
+		//if(!is_admin() || (defined( 'DOING_AJAX' ) && DOING_AJAX)){
 			$plugin_checkout = new THWCFD_Checkout();
 			add_action('wp_enqueue_scripts', array($plugin_checkout, 'enqueue_styles_and_scripts'));
 			add_action('after_setup_theme', array($plugin_checkout, 'define_public_hooks'));
-		}
+		//}
 	}
 }
 
