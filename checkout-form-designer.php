@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Checkout Field Editor for WooCommerce
  * Description: Customize WooCommerce checkout fields(Add, Edit, Delete and re-arrange fields).
- * Author:      ThemeHiGH
- * Version:     1.3.8
+ * Author:      ThemeHigh
+ * Version:     1.3.9
  * Author URI:  https://www.themehigh.com
  * Plugin URI:  https://www.themehigh.com
  * Text Domain: woo-checkout-field-editor-pro
  * Domain Path: /languages
  * WC requires at least: 3.0.0
- * WC tested up to: 3.7.0
+ * WC tested up to: 3.8.0
  */
  
 if(!defined( 'ABSPATH' )) exit;
@@ -25,7 +25,7 @@ if (!function_exists('is_woocommerce_active')){
 }
 
 if(is_woocommerce_active()) {
-	define('THWCFD_VERSION', '1.3.8');
+	define('THWCFD_VERSION', '1.3.9');
 	!defined('THWCFD_BASE_NAME') && define('THWCFD_BASE_NAME', plugin_basename( __FILE__ ));
 	!defined('THWCFD_PATH') && define('THWCFD_PATH', plugin_dir_path( __FILE__ ));
 	!defined('THWCFD_URL') && define('THWCFD_URL', plugins_url( '/', __FILE__ ));

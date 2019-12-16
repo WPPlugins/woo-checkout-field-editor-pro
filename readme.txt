@@ -1,10 +1,10 @@
 === Checkout Field Editor (Checkout Manager) for WooCommerce ===
 Contributors: ThemeHigh
 Donate link: https://themehigh.com/
-Tags: checkout field editor, woocommerce checkout field editor, checkout manager, woocommerce checkout manager, checkout field customizer, checkout form editor, checkout form customizer, checkout, WooCommerce checkout, checkout form designer, checkout
+Tags: checkout field editor, woocommerce checkout field editor, checkout manager, woocommerce checkout manager, checkout field customizer, checkout form editor, checkout form customizer, checkout, WooCommerce checkout, checkout form designer, woocommerce checkout fields, woocommerce checkout addons
 Requires at least: 4.9
-Tested up to: 5.2.3
-Stable tag: 1.3.8
+Tested up to: 5.3
+Stable tag: 1.3.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,96 +15,125 @@ Checkout Field Editor (Checkout Manager) for WooCommerce - The best WooCommerce 
 = Checkout Field Editor for WooCommerce =
 If you are wondering how to add custom field in WooCommerce checkout page, you are at the right place. Checkout Field Editor for WooCommerce plugin provides an easy way to customise (add, edit, delete and change display order) your fields displayed on WooCommerce checkout page. This plugin requires WooCommerce to be installed, activated, and configured.
 
+--------------------------------------------
+https://www.youtube.com/watch?v=BIaiyVvjESY
+--------------------------------------------
+
 = Basic Version Features =
-* **Add new custom field(s).** Adding custom fields to the WooCommerce checkout page is a breeze now. You can add custom field(s) in Billing, Shipping and Additional fields sections. New field form contains options to provide values for Type, Name, Label, Placeholder, Class, Label Class etc. It also has the option to choose validations rules from a predefined list.
-* **Edit field(s).** You can edit core and custom field(s) in Billing, Shipping and Additional fields sections. In edit form you have the option to provide new values for Name, Type, Label, Placeholder, Class, Label Class, validation rules etc(availability of these options may change based on the field types). 
-* Available field types are 
- * Input Text 
- * Password
- * Email
- * Phone
- * Select
- * Textarea
- * Radio
-* **Display in Order Details page and Email.** You can decide on a field whether it need to be displayed in Order Details page and Email using the the checkboxes ‘Display in Order Detail Pages’ and ‘Display in Emails’. These checkboxes are available in both the ‘New Field’ and ‘Edit Field’ forms.
-* **Remove field(s).** You can remove field(s) from displaying in checkout page, order details page and emails. Removing core fields may leads to unexpected results with some plugins. We are not recommending this.
-* <strong>Enable/Disable field(s).</strong> You can enable/disable field(s)(temporarily remove) from displaying in checkout page, order details page and emails. Disabling core fields may leads to unexpected results with some plugins. We are not recommending this.
-* **Change checkout fields order.** You can easily manage the display order of checkout fields from admin side by just moving fields up and down.
-* **Reset to default field set.** You can reset all your changes back to the original WooCommerce fields set using the button ‘Reset to default fields’.
+*	**Add new custom field(s).** 
+	Adding custom fields to the WooCommerce checkout page is a breeze now. You can add custom field(s) in Billing, Shipping and Additional fields sections. New field form contains options to provide values for Type, Name, Label, Placeholder, Class, Label Class etc. It also has the option to choose validations rules from a predefined list.
+
+* 	**Edit field(s).** 
+	You can edit core and custom field(s) in Billing, Shipping and Additional fields sections. In edit form you have the option to provide new values for Name, Type, Label, Placeholder, Class, Label Class, validation rules etc(availability of these options may change based on the field types). 
+
+* 	Available field types are 
+	* 	Input Text 
+ 	* 	Password
+ 	* 	Email
+ 	* 	Phone
+ 	* 	Select
+ 	* 	Textarea
+ 	* 	Radio
+
+* 	**Display in Order Details page and Email.** 
+	You can decide on a field whether it need to be displayed in Order Details page and Email using the the checkboxes ‘Display in Order Detail Pages’ and ‘Display in Emails’. These checkboxes are available in both the ‘New Field’ and ‘Edit Field’ forms.
+
+* 	**Remove field(s).** 
+	You can remove field(s) from displaying in checkout page, order details page and emails. Removing core fields may leads to unexpected results with some plugins. We are not recommending this.
+
+* 	**Enable/Disable field(s).** 
+	You can enable/disable field(s)(temporarily remove) from displaying in checkout page, order details page and emails. Disabling core fields may leads to unexpected results with some plugins. We are not recommending this.
+
+* 	**Change checkout fields order.** 
+	You can easily manage the display order of checkout fields from admin side by just moving fields up and down.
+
+* 	**Reset to default field set.** 
+	You can reset all your changes back to the original WooCommerce fields set using the button ‘Reset to default fields’.
 
 = Premium Version Demos =
 Check out the premium version of Checkout Field Editor for WooCommerce - The best WooCommerce Checkout Manager Plugin which helps you to customize checkout fields displayed on your WooCommerce checkout page. Add custom fields to WooCommerce checkout page easily.
 
+--------------------------------------------
 [Live Demo - Front End](https://flydemos.com/wcfe/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)
 [Live Demo - Back End](https://flydemos.com/wcfe/wp-admin/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)
 
 [Buy Now!](https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)
+--------------------------------------------
 
 = Premium Version Features =
-<ul>		
-	<li><strong>17 field types are available:</strong> In Add New Field form and Edit Field form you can choose field type from a list of 17 including 15 input fields and one field for title/heading and one for label.
-		 <p>Available field types:</p>
-		 <ol>                  
-			  <li><strong>Text</strong> – A basic input text field.</li>
-			  <li><strong>Hidden</strong> – A hidden field.</li>
-			  <li><strong>Password</strong> – An input password text box.</li>
-			  <li><strong>Telephone</strong> – An input tel field.</li>
-			  <li><strong>Email</strong> – An input email field.</li>
-			  <li><strong>Number</strong> – An input number field.</li>
-			  <li><strong>Textarea</strong> – A textarea field.</li>
-			  <li><strong>Radio</strong> – Radio button input (for selecting one of many choices)</li>
-			  <li><strong>Checkbox</strong> – A checkbox field.</li>  
-			  <li><strong>Checkbox Group</strong> – A group of checkboxes (allows multiple selections from many choices).</li>               
-			  <li><strong>Select</strong> – A drop-down list (for selecting one of many choices)</li>
-			  <li><strong>Multi-select</strong> – A drop-down list (allows multiple selections from many choices)</li>               
-			  <li><strong>Date picker</strong> – Select a date from a popup.</li>
-			  <li><strong>Time picker</strong> – Select a time from a popup.</li>
-			  <li><strong>File Upload</strong> – A file upload field.</li>
-			  <li><strong>Heading</strong> – Display a heading/ title</li>
-			  <li><strong>Label</strong> – Display a label/ text</li>
-		 </ol>
-	</li>
-	<li><strong>Conditional Fields:</strong> Conditionally display fields & sections based on cart items and other field(s) values.</li>
-	<li><strong>Custom Validations:</strong> Custom validator feature can be used to define custom validation rules using RegEx.</li>
-	<li><strong>Price Fields:</strong> Add an extra cost to the cart total based on field selection.</li>
-	<li><strong>Add new section:</strong> Add new section(s) in predefined positions in checkout page.
-		 <p>Available positions:</p>
-		 <ol>                  
-			  <li>Before customer details</li>
-			  <li>After customer details</li>
-			  <li>Before billing form</li>
-			  <li>After billing form</li>
-			  <li>Before shipping form</li>                 
-			  <li>After shipping form</li>
-			  <li>Before registration form</li>               
-			  <li>After registration form</li>
-			  <li>Before order notes</li>
-			  <li>After order notes</li>
-			  <li>Before terms & conditions</li>
-			  <li>After terms & conditions</li>
-			  <li>Before submit button</li>
-			  <li>After submit button</li>
-		 </ol>
-	</li>
-	<li><strong>Edit section(s) properties:</strong> Edit custom added section(s) label and display position.</li>
-	<li><strong>Delete section(s):</strong> Delete custom added section(s).</li>
-</ul>
+*	**17 field types are available:** 
+	In Add New Field form and Edit Field form you can choose field type from a list of 17 including 15 input fields and one field for title/heading and one for label.
+
+	Available field types:
+	1. 	Input Text
+	2.	Hidden
+	3.	Password
+	4.	Telephone
+	5.	Email
+	6.	Number
+	7.	Textarea
+	8.	Radio
+	9.	Checkbox
+	10.	Checkbox Group              
+	11.	Select
+	12.	Multi-select              
+	13.	Date picker
+	14.	Time picker
+	15.	File Upload
+	16.	Heading – Display a heading/ title
+	17.	Label – Display a label/ text
+
+*	**Conditional Fields:** 
+	Conditionally display fields & sections based on cart items and other field(s) values.
+	
+*	**Custom Validations:** 
+	Custom validator feature can be used to define custom validation rules using RegEx.
+
+*	**Price Fields:** 
+	Add an extra cost to the cart total based on field selection.
+
+*	**Add new section:** 
+	Add new section(s) in predefined positions in checkout page.
+
+	Available positions:
+	1.	Before customer details
+	2.	After customer details
+	3.	Before billing form
+	4.	After billing form
+	5.	Before shipping form              
+	6.	After shipping form
+	7.	Before registration form          
+	8.	After registration form
+	9.	Before order notes
+	10.	After order notes
+	11.	Before terms & conditions
+	12.	After terms & conditions
+	13.	Before submit button
+	14.	After submit button
+
+*	**Edit section(s) properties:** 
+	Edit custom added section(s) label and display position.
+
+*	**Delete section(s):** 
+	Delete custom added section(s).
+
+--------------------------------------------
+[Upgrade to Premium Now!](https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)
+--------------------------------------------
 
 == Installation ==
 = Minimum Requirements =
 * WooCommerce 3.0 or greater
 * WordPress 4.9 or greater
-* PHP version 5.6 or greater (PHP 7.2 or greater is recommended)
-* MySQL version 5.0 or greater (MySQL 5.6 or greater is recommended)
 
 = Automatic installation =
-1. Log in to your WordPress dashboard
-2. Navigate to the Plugins menu and click Add New.
-3. Search and locate 'WooCommerce Checkout Field Editor Pro' plugin.
-4. Click 'Install Now'
+1. Log in to your WordPress dashboard.
+2. Navigate to the Plugins menu, and click "Add New".
+3. Search and locate 'Checkout Field Editor (Checkout Manager) for WooCommerce' plugin.
+4. Click 'Install Now', and WordPress will take it from there.
 
 = Manual installation =
-The manual installation method involves downloading 'WooCommerce Checkout Field Editor Pro' plugin and uploading it to your webserver via FTP application. You may find more instructions on how to do this here (http://codex.wordpress.org/Managing_Plugins#Manual_Plugin_Installation).
+Manual installation method requires downloading the 'Checkout Field Editor (Checkout Manager) for WooCommerce' plugin and uploading it to your web server via your FTP application. The WordPress codex contains [instructions on how to do this here](https://wordpress.org/support/article/managing-plugins/#manual-plugin-installation).
 
 == Frequently Asked Questions ==
 =Is there a possible way to provide a validation other than the predefined validations provided like email, phone etc?=
@@ -149,6 +178,9 @@ Yes. There is a button 'reset to default fields' to go back to the WooCommerce d
 8. Newly added field
 
 == Changelog ==
+= 1.3.9 =
+* Fixed the issue of not showing save button in field settings popup when more options added to select field after chaged the popup position.
+
 = 1.3.8 =
 * Fixed the issue of not showing custom fields in resend emails.
 * Fixed the issue of not loading settings page scripts & styles when translated to Hebrew."

@@ -171,7 +171,6 @@ var thwcfd_settings = (function($, window, document) {
 
 		var props_json = row.find(".f_props").val();
 		//props_json = decodeHtml(props_json);
-		console.log(props_json);
 		var props = JSON.parse(props_json);
 		//var type = props.type;
 
@@ -355,7 +354,6 @@ var thwcfd_settings = (function($, window, document) {
 		if(optionsJson){
 			try{
 				optionsJson = decodeURIComponent(optionsJson);
-				console.log(optionsJson);
 				var optionsList = $.parseJSON(optionsJson);
 				if(optionsList){
 					jQuery.each(optionsList, function() {
@@ -372,7 +370,6 @@ var thwcfd_settings = (function($, window, document) {
 				}
 			}catch(err) {
 				console.log(err);
-				alert(err);
 			}
 		}
 		

@@ -29,9 +29,20 @@ class THWCFD_Settings {
 		wp_enqueue_style('thwcfd-admin-style', THWCFD_ASSETS_URL . 'css/thwcfd-admin.css', THWCFD_VERSION);
 		wp_enqueue_script('thwcfd-admin-script', THWCFD_ASSETS_URL . 'js/thwcfd-admin.js', $deps, THWCFD_VERSION, true);
 	}
+
+	public function wcfd_capability() {
+		$allowed = array('manage_woocommerce', 'manage_options');
+		$capability = apply_filters('thwcfd_required_capability', 'manage_woocommerce');
+
+		if(!in_array($capability, $allowed)){
+			$capability = 'manage_woocommerce';
+		}
+		return $capability;
+	}
 	
 	public function admin_menu() {
-		$this->screen_id = add_submenu_page('woocommerce', __('WooCommerce Checkout Form Designer', 'woo-checkout-field-editor-pro'), __('Checkout Form', 'woo-checkout-field-editor-pro'), 'manage_woocommerce', 'checkout_form_designer', array($this, 'output_settings'));
+		$capability = $this->wcfd_capability();
+		$this->screen_id = add_submenu_page('woocommerce', __('WooCommerce Checkout Form Designer', 'woo-checkout-field-editor-pro'), __('Checkout Form', 'woo-checkout-field-editor-pro'), $capability, 'checkout_form_designer', array($this, 'output_settings'));
 
 		//add_action('admin_print_scripts-'. $this->screen_id, array($this, 'enqueue_admin_scripts'));
 	}
