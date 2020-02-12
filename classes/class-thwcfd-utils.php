@@ -204,6 +204,20 @@ class THWCFD_Utils {
 		return $options_json;
 	}
 
+	public static function get_option_text($field, $value){
+		$type = isset($field['type']) ? $field['type'] : false;
+
+		if($type === 'select' || $type === 'radio'){
+			$options = isset($field['options']) ? $field['options'] : array();
+
+			if(isset($options[$value]) && !empty($options[$value])){
+				$value = $options[$value];
+			}
+		}
+
+		return $value;
+	}
+
 	public static function prepare_field_priority($fields, $order, $new=false){
 		$priority = '';
 		if(!$new){

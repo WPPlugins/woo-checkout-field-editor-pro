@@ -4,7 +4,7 @@ Donate link: https://themehigh.com/
 Tags: checkout field editor, woocommerce checkout field editor, checkout manager, woocommerce checkout manager, checkout field customizer, checkout form editor, checkout form customizer, checkout, WooCommerce checkout, checkout form designer, woocommerce checkout fields, woocommerce checkout addons
 Requires at least: 4.9
 Tested up to: 5.3
-Stable tag: 1.3.9
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Checkout Field Editor (Checkout Manager) for WooCommerce - The best WooCommerce 
 If you are wondering how to add custom field in WooCommerce checkout page, you are at the right place. Checkout Field Editor for WooCommerce plugin provides an easy way to customise (add, edit, delete and change display order) your fields displayed on WooCommerce checkout page. This plugin requires WooCommerce to be installed, activated, and configured.
 
 --------------------------------------------
-https://www.youtube.com/watch?v=BIaiyVvjESY
+https://www.youtube.com/watch?v=_iKMe5lGIIM
 --------------------------------------------
 
 = Basic Version Features =
@@ -178,6 +178,10 @@ Yes. There is a button 'reset to default fields' to go back to the WooCommerce d
 8. Newly added field
 
 == Changelog ==
+= 1.4.0 =
+* Fixed the issue of displaying option value instead of option text in order details pages.
+* Improved radio button display style.
+
 = 1.3.9 =
 * Fixed the issue of not showing save button in field settings popup when more options added to select field after chaged the popup position.
 

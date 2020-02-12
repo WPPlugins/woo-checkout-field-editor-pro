@@ -612,6 +612,7 @@ class THWCFD_Settings_General {
 				if(THWCFD_Utils::is_active_custom_field($field) && isset($field['show_in_order']) && $field['show_in_order']){
 					$value = get_post_meta( $order_id, $name, true );
 					if(!empty($value)){
+						$value = THWCFD_Utils::get_option_text($field, $value);
 						$label = isset($field['label']) && $field['label'] ? THWCFD_Utils::t($field['label']) : $name;
 						$html .= '<p><strong>'. $label .':</strong><br/> '. wptexturize($value) .'</p>';
 					}

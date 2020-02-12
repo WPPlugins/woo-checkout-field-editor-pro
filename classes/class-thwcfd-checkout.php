@@ -24,7 +24,8 @@ class THWCFD_Checkout {
 			$deps = array('jquery', 'select2');
 
 			wp_register_script('thwcfd-checkout-script', THWCFD_ASSETS_URL.'js/thwcfd-checkout.js', $deps, THWCFD_VERSION, $in_footer);
-			wp_enqueue_script('thwcfd-checkout-script');	
+			wp_enqueue_script('thwcfd-checkout-script');
+			wp_enqueue_style('thwcfd-checkout-style', THWCFD_ASSETS_URL . 'css/thwcfd-public.css', THWCFD_VERSION);
 		}
 	}
 
@@ -232,6 +233,9 @@ class THWCFD_Checkout {
 					}
 
 					$type = isset($new_field['type']) ? $new_field['type'] : 'text';
+
+					$new_field['class'][] = 'thwcfd-field-wrapper';
+					$new_field['class'][] = 'thwcfd-field-'.$type;
 					
 					if($type === 'select' || $type === 'radio'){
 						if(isset($new_field['options'])){
@@ -376,6 +380,7 @@ class THWCFD_Checkout {
 				if($value){
 					$label = isset($field['label']) && $field['label'] ? $field['label'] : $key;
 					$label = esc_attr($label);
+					$value = THWCFD_Utils::get_option_text($field, $value);
 					
 					$custom_field = array();
 					$custom_field['label'] = THWCFD_Utils::t($label);
@@ -408,6 +413,7 @@ class THWCFD_Checkout {
 
 						$label = esc_attr($label);
 						$value = wptexturize($value);
+						$value = THWCFD_Utils::get_option_text($field, $value);
 						
 						if(is_account_page()){
 							if(apply_filters( 'thwcfd_view_order_customer_details_table_view', true )){
