@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 if(!class_exists('THWCFD_Utils')):
 
 class THWCFD_Utils {
+	const OPTION_KEY_ADVANCED_SETTINGS = 'thwcfd_advanced_settings';
+
 	public function __construct() {
 		
 	}
@@ -285,6 +287,33 @@ class THWCFD_Utils {
 		return empty($value) && !is_numeric($value);
 	}
 
+	/**************************************
+	 ----- ADVANCED SETTINGS - START ------
+	 **************************************/
+	 public static function get_advanced_settings(){
+		$settings = get_option(self::OPTION_KEY_ADVANCED_SETTINGS);
+		$settings = apply_filters('thwcfd_advanced_settings', $settings);
+		return empty($settings) ? false : $settings;
+	}
+	
+	public static function get_setting_value($settings, $key){
+		if(is_array($settings) && isset($settings[$key])){
+			return $settings[$key];
+		}
+		return 'undefined';
+	}
+	
+	public static function get_settings($key){
+		$settings = self::get_advanced_settings();
+		if(is_array($settings) && isset($settings[$key])){
+			return $settings[$key];
+		}
+		return 'undefined';
+	}
+	/**************************************
+	 ----- ADVANCED SETTINGS - END --------
+	 **************************************/
+
 	/***********************************
 	 ----- i18n functions - START ------
 	 ***********************************/
@@ -308,6 +337,16 @@ class THWCFD_Utils {
 			}
 		}
 		echo $text;
+	}
+
+	public static function write_log ( $log )  {
+		if ( true === WP_DEBUG ) {
+			if ( is_array( $log ) || is_object( $log ) ) {
+				error_log( print_r( $log, true ) );
+			} else {
+				error_log( $log );
+			}
+		}
 	}
 }
 

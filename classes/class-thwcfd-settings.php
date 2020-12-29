@@ -114,10 +114,16 @@ class THWCFD_Settings {
 		$this->output_review_request_link();
 
 		$tab = $this->get_current_tab();
-		if($tab === 'fields'){
+
+		echo '<div class="thwcfd-wrap">';
+		if($tab === 'advanced_settings'){			
+			$advanced_settings = THWCFD_Settings_Advanced::instance();	
+			$advanced_settings->render_page();		
+		}else{
 			$general_settings = THWCFD_Settings_General::instance();	
 			$general_settings->render_page();
 		}
+		echo '</div">';
 	}
 
 	public function get_current_tab(){

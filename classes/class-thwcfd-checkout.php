@@ -26,11 +26,15 @@ class THWCFD_Checkout {
 			wp_register_script('thwcfd-checkout-script', THWCFD_ASSETS_URL.'js/thwcfd-checkout.js', $deps, THWCFD_VERSION, $in_footer);
 			wp_enqueue_script('thwcfd-checkout-script');
 			wp_enqueue_style('thwcfd-checkout-style', THWCFD_ASSETS_URL . 'css/thwcfd-public.css', THWCFD_VERSION);
+
+			$wcfd_var = array(
+				'is_override_required' => $this->is_override_required_prop(),
+			);
+			wp_localize_script('thwcfd-checkout-script', 'thwcfd_public_var', $wcfd_var);
 		}
 	}
 
 	public function define_public_hooks(){
-		$hp_default_address_fields = apply_filters('thwcfd_default_address_fields_priority', 1000);
 		$hp_billing_fields  = apply_filters('thwcfd_billing_fields_priority', 1000);
 		$hp_shipping_fields = apply_filters('thwcfd_shipping_fields_priority', 1000);
 		$hp_checkout_fields = apply_filters('thwcfd_checkout_fields_priority', 1000);
@@ -44,7 +48,6 @@ class THWCFD_Checkout {
 		add_filter('woocommerce_billing_fields', array($this, 'billing_fields'), $hp_billing_fields, 2);
 		add_filter('woocommerce_shipping_fields', array($this, 'shipping_fields'), $hp_shipping_fields, 2);
 		add_filter('woocommerce_checkout_fields', array($this, 'checkout_fields'), $hp_checkout_fields);
-		add_filter('woocommerce_default_address_fields' , array($this, 'default_address_fields'), $hp_default_address_fields);
 
 		add_action('woocommerce_after_checkout_validation', array($this, 'checkout_fields_validation'), 10, 2);
 		add_action('woocommerce_checkout_update_order_meta', array($this, 'checkout_update_order_meta'), 10, 2);
@@ -68,41 +71,74 @@ class THWCFD_Checkout {
 			return $enabled > 0 ? true : false;
 		}
 		return true;
-	}	
+	}
+
+	private  function get_locale_override_value($key, $settings=false, $default=false){
+		$value = '';
+
+		if($settings){
+			$value = THWCFD_Utils::get_setting_value($settings, $key);
+		}else{
+			$value = THWCFD_Utils::get_settings($key);
+		}
+
+		return $value === 'undefined' ? $default : $value;
+	}
+
+	public function is_override_label($settings=false){
+		$override_label = $this->get_locale_override_value('enable_label_override', $settings, true);
+		$override_label = $override_label ? true : false;
+		return apply_filters('thwcfd_address_field_override_label', $override_label);
+	}
+
+	public function is_override_placeholder($settings=false){
+		$override_ph = $this->get_locale_override_value('enable_placeholder_override', $settings, true);
+		$override_ph = $override_ph ? true : false;
+		return apply_filters('thwcfd_address_field_override_placeholder', $override_ph);
+	}
+
+	public function is_override_class($settings=false){
+		$override_class = $this->get_locale_override_value('enable_class_override', $settings, false);
+		$override_class = $override_class ? true : false;
+		return apply_filters('thwcfd_address_field_override_class', $override_class);
+	}
+
+	public function is_override_priority($settings=false){
+		$override_priority = $this->get_locale_override_value('enable_priority_override', $settings, true);
+		$override_priority = $override_priority ? true : false;
+		return apply_filters('thwcfd_address_field_override_priority', $override_priority);
+	}
+
+	public function is_override_required_prop($settings=false){
+		$override_required = $this->get_locale_override_value('enable_required_override', $settings, false);
+		$override_required = $override_required ? true : false;
+		return apply_filters('thwcfd_address_field_override_required', $override_required);
+	}
 	
 	public function prepare_country_locale($fields) {
 		if(is_array($fields)){
-			$sname = apply_filters('thwcfd_address_field_override_with', 'billing');
-			$address_fields = get_option('wc_fields_'.$sname);
+			$settings = THWCFD_Utils::get_advanced_settings();
+
+			$override_label    = $this->is_override_label($settings);
+			$override_ph       = $this->is_override_placeholder($settings);
+			$override_class    = $this->is_override_class($settings);
+			$override_priority = $this->is_override_priority($settings);
 
 			foreach($fields as $key => $props){
-				$override_ph = apply_filters('thwcfd_address_field_override_placeholder', true);
-				$override_label = apply_filters('thwcfd_address_field_override_label', true);
-				$override_required = apply_filters('thwcfd_address_field_override_required', false);
-				$override_priority = apply_filters('thwcfd_address_field_override_priority', true);
-				
-				if($override_ph && isset($props['placeholder'])){
-					unset($fields[$key]['placeholder']);
-				}
-
 				if($override_label && isset($props['label'])){
 					unset($fields[$key]['label']);
 				}
 
-				if($override_required && isset($props['required'])){
-					$fkey = $sname.'_'.$key;
-					if(is_array($address_fields) && isset($address_fields[$fkey])){
-						$cf_props = $address_fields[$fkey];
-						if(is_array($cf_props) && isset($cf_props['required'])){
-							$fields[$key]['required'] = $cf_props['required'] ? true : false;
-						}
-					}
-					//unset($fields[$key]['required']);
+				if($override_ph && isset($props['placeholder'])){
+					unset($fields[$key]['placeholder']);
+				}
+
+				if($override_class && isset($props['class'])){
+					unset($fields[$key]['class']);
 				}
 				
 				if($override_priority && isset($props['priority'])){
 					unset($fields[$key]['priority']);
-					//unset($fields[$key]['order']);
 				}
 			}
 		}
@@ -110,9 +146,14 @@ class THWCFD_Checkout {
 	}
 
 	public function get_country_locale($locale) {
-		if(is_array($locale)){
-			foreach($locale as $country => $fields){
-				$locale[$country] = $this->prepare_country_locale($fields);
+		$countries = array_merge( WC()->countries->get_allowed_countries(), WC()->countries->get_shipping_countries() );
+		$countries = array_keys($countries);
+
+		if(is_array($locale) && is_array($countries)){
+			foreach($countries as $country){
+				if(isset($locale[$country])){
+					$locale[$country] = $this->prepare_country_locale($locale[$country]);
+				}
 			}
 		}
 		return $locale;
@@ -159,43 +200,30 @@ class THWCFD_Checkout {
 		return $fields;
 	}
 
-	public function default_address_fields($fields) {
-		$sname = apply_filters('thwcfd_address_field_override_with', 'billing');
-		
-		if($sname === 'billing' || $sname === 'shipping'){
-			$address_fields = get_option('wc_fields_'.$sname);
-			
-			if(is_array($address_fields) && !empty($address_fields) && !empty($fields)){
-				$override_required = apply_filters( 'thwcfd_address_field_override_required', true );
-				
-				foreach($fields as $name => $field) {
-					$fname = $sname.'_'.$name;
-					
-					if(THWCFD_Utils::is_address_field($fname) && $override_required){
-						$custom_field = isset($address_fields[$fname]) ? $address_fields[$fname] : false;
-						
-						if(THWCFD_Utils::is_enabled($custom_field)){
-							$fields[$name]['required'] = isset($custom_field['required']) && $custom_field['required'] ? true : false;
-						}
-					}
-				}
-			}
-		}
-		
-		return $fields;
-	}
-
 	public function prepare_address_fields($fieldset, $original_fieldset = false, $sname = 'billing', $country){
 		if(is_array($fieldset) && !empty($fieldset)) {
 			$locale = WC()->countries->get_country_locale();
 
 			if(isset($locale[ $country ]) && is_array($locale[ $country ])) {
+				$override_required_prop = $this->is_override_required_prop();
+				$states = WC()->countries->get_states( $country );
+
 				foreach($locale[ $country ] as $key => $value){
 					$fname = $sname.'_'.$key;
 
 					if(is_array($value) && isset($fieldset[$fname])){
-						if(isset($value['required'])){
+						if(!$override_required_prop && isset($value['required'])){
 							$fieldset[$fname]['required'] = $value['required'];
+						}
+
+						if($key === 'state'){
+							if(is_array($states) && empty($states)){
+								$fieldset[$fname]['hidden'] = true;
+							}
+						}else{
+							if(isset($value['hidden'])){
+								$fieldset[$fname]['hidden'] = $value['hidden'];
+							}
 						}
 					}
 				}
@@ -210,6 +238,8 @@ class THWCFD_Checkout {
 
 	public function prepare_checkout_fields($fields, $original_fields) {
 		if(is_array($fields) && !empty($fields)) {
+			$override_required_prop = $this->is_override_required_prop();
+
 			foreach($fields as $name => $field) {
 				if(THWCFD_Utils::is_enabled($field)) {
 					$new_field = false;
@@ -217,17 +247,35 @@ class THWCFD_Checkout {
 					
 					if($original_fields && isset($original_fields[$name]) && !$allow_override){
 						$new_field = $original_fields[$name];
+
+						$class     = isset($field['class']) && is_array($field['class']) ? $field['class'] : array();
+						$required  = isset($field['required']) ? $field['required'] : 0;
+						$is_hidden = isset($field['hidden']) && $field['hidden'] ? true : false;
+
+						if($is_hidden){
+							$new_field['hidden'] = $field['hidden'];
+							$new_field['required'] = false;
+						}else{
+							if($override_required_prop){
+								$new_field['required'] = $required;
+							}
+						}
+
+						if($override_required_prop){
+							if($required){
+								$class[] = 'thwcfd-required';
+							}else{
+								$class[] = 'thwcfd-optional';
+							}
+						}
 						
 						$new_field['label'] = isset($field['label']) ? $field['label'] : '';
 						$new_field['default'] = isset($field['default']) ? $field['default'] : '';
 						$new_field['placeholder'] = isset($field['placeholder']) ? $field['placeholder'] : '';
-						$new_field['class'] = isset($field['class']) && is_array($field['class']) ? $field['class'] : array();
+						$new_field['class'] = $class;
 						$new_field['label_class'] = isset($field['label_class']) && is_array($field['label_class']) ? $field['label_class'] : array();
 						$new_field['validate'] = isset($field['validate']) && is_array($field['validate']) ? $field['validate'] : array();
-						
-						$new_field['required'] = isset($field['required']) ? $field['required'] : 0;
 						$new_field['priority'] = isset($field['priority']) ? $field['priority'] : '';
-
 					} else {
 						$new_field = $field;
 					}
@@ -351,15 +399,6 @@ class THWCFD_Checkout {
 			}
 		}
 	}
-
-	/*private function maybe_skip_fieldset( $fieldset_key, $data ) {
-		$ship_to_different_address = isset($data['ship_to_different_address']) ? $data['ship_to_different_address'] : false;
-
-		if ( 'shipping' === $fieldset_key && ( ! $ship_to_different_address || ! WC()->cart->needs_shipping_address() ) ) {
-			return true;
-		}
-		return false;
-	}*/
 
 	private function maybe_skip_fieldset( $fieldset_key, $data ) {
         $ship_to_different_address = isset($data['ship_to_different_address']) ? $data['ship_to_different_address'] : false;

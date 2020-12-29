@@ -20,7 +20,7 @@ class THWCFD_Settings_General {
 	protected $sections = '';
 
 	public function __construct() {
-		$this->tabs = array( 'fields' => 'Checkout Fields');
+		$this->tabs = array( 'fields' => 'Checkout Fields', 'advanced_settings' => 'Advanced Settings');
 		$this->sections = array('billing' => 'Billing Fields', 'shipping' => 'Shipping Fields', 'additional' => 'Additional Fields');
 	}
 

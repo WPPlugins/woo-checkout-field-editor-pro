@@ -30,6 +30,7 @@ class THWCFD {
 		require_once THWCFD_PATH . 'classes/class-thwcfd-utils.php';
 		require_once THWCFD_PATH . 'classes/class-thwcfd-settings.php';
 		require_once THWCFD_PATH . 'classes/class-thwcfd-settings-general.php';
+		require_once THWCFD_PATH . 'classes/class-thwcfd-settings-advanced.php';
 		require_once THWCFD_PATH . 'classes/class-thwcfd-checkout.php';
 	}
 
