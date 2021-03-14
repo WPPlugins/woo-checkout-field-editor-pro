@@ -303,13 +303,66 @@ h1.nav-tab-wrapper, h2.nav-tab-wrapper, h3.nav-tab-wrapper {
     padding-left: 10px;
 }
 
+/*---------------------------------------
+ *----- POPUP & FORM STYLES - START -----
+ *---------------------------------------*/
 .woocommerce_page_checkout_form_designer .ui-dialog {
+    z-index: 9990;
     height: auto !important;
+    padding: 0;
+    border-color: #0071a1;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.woocommerce_page_checkout_form_designer .ui-widget-overlay {
+    position: fixed;
+}
+
+.woocommerce_page_checkout_form_designer .ui-dialog .ui-widget-header{
+    color: #fff;
+    background: #004f70;
+    background-image: linear-gradient(#004f70, #005a80);
+}
+.woocommerce_page_checkout_form_designer .ui-dialog .ui-dialog-titlebar{
+    height: 30px;
+    padding: .6em 1em .4em 1em;
+    border: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
 }
 .woocommerce_page_checkout_form_designer .ui-dialog .ui-dialog-title {
   	line-height: 20px;
+    font-weight: 400;
+}
+.woocommerce_page_checkout_form_designer .ui-dialog .ui-dialog-titlebar-close{
+    border: 1px solid #fff;
+    background-color: #fff;
+    right: 0.6em;
+    text-indent: -9999999px;
+}
+.woocommerce_page_checkout_form_designer .ui-dialog .ui-dialog-titlebar-close:before{
+    display:none;
+}
+.woocommerce_page_checkout_form_designer .ui-dialog .ui-dialog-titlebar-close .ui-icon{
+    background-color: #fff;
 }
 
+.woocommerce_page_checkout_form_designer .ui-dialog .ui-dialog-buttonpane{
+    border-color: #0071a1;
+}
+.woocommerce_page_checkout_form_designer .ui-dialog .ui-dialog-buttonpane button{
+    color: #0071a1;
+    border-color: #0071a1;
+    background: #f3f5f6;
+    vertical-align: top;
+    height: auto;
+    padding: .4em 1em;
+    border: 1px solid #0071a1;
+}
 
 /*.select2-drop {
     z-index: 999999!important;

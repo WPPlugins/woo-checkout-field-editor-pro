@@ -21,7 +21,7 @@ class THWCFD_Checkout {
 	public function enqueue_styles_and_scripts() {
 		if(is_checkout()){
 			$in_footer = apply_filters( 'thwcfd_enqueue_script_in_footer', true );
-			$deps = array('jquery', 'select2');
+			$deps = array('jquery', 'selectWoo');
 
 			wp_register_script('thwcfd-checkout-script', THWCFD_ASSETS_URL.'js/thwcfd-checkout.js', $deps, THWCFD_VERSION, $in_footer);
 			wp_enqueue_script('thwcfd-checkout-script');

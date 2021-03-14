@@ -47,8 +47,8 @@ var thwcfd_settings = (function($, window, document) {
 			}]
 		});
 
-		$('select.thwcfd-enhanced-multi-select').select2({
-			minimumResultsForSearch: 10,
+		$('select.thwcfd-enhanced-multi-select').selectWoo({
+			//minimumResultsForSearch: 10,
 			allowClear : true,
 			placeholder: $(this).data('placeholder')
 		}).addClass('enhanced');
