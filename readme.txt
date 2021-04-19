@@ -3,9 +3,9 @@ Contributors: ThemeHigh
 Donate link: https://themehigh.com/
 Tags: checkout field editor, woocommerce checkout field editor, checkout manager, woocommerce checkout manager, checkout field customizer, checkout form editor, checkout form customizer, checkout, WooCommerce checkout, checkout form designer, woocommerce checkout fields, woocommerce checkout addons
 Requires at least: 4.9
-Tested up to: 5.6
+Tested up to: 5.7
 Requires PHP: 5.6
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,7 +59,8 @@ The premium version of [Checkout Field Editor for WooCommerce](https://www.theme
 
 You can check out the demo for a more detailed overview of the features.
 
-[Live Demo](https://flydemos.com/wcfe/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)
+[Live Demo - Front End](https://flydemos.com/wcfe/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)
+[Live Demo - Back End](https://flydemos.com/wcfe/wp-admin/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)
 
 = ☞ 17 field types are available = 
 In Add New Field form and Edit Field form you can choose field type from a list of 17 including 15 input fields and one field for title/heading and one for label.
@@ -122,7 +123,7 @@ Delete custom added section(s).
 --------------------------------------------
 *For the complete list of features, Please visit [WooCommerce Checkout Field Editor (Checkout Manager)](https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/?utm_source=wordpress&utm_medium=referral&utm_content=tracking) plugin's official page.*
 
-Check how it works ([Live Demo](https://flydemos.com/wcfe/?utm_source=wordpress&utm_medium=referral&utm_content=tracking))
+Check how it works (Live Demo): 🔗 [Front End](https://flydemos.com/wcfe/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)  |  🔗 [Back End](https://flydemos.com/wcfe/wp-admin/?utm_source=wordpress&utm_medium=referral&utm_content=tracking)
 --------------------------------------------
 
 == Why ThemeHigh ==
@@ -196,16 +197,20 @@ With the free plugin, the fields can be displayed and edited only from the Check
 Yes. There is a button 'reset to default fields' to go back to the WooCommerce default fields. 
 
 == Screenshots ==
-1. WooCommerce > Checkout Form 
-2. Reset to default field set
-3. Save changes.
-4. Enable, disable or remove field(s).
-5. Change field(s) order.
-6. Add new field popup form.
-7. Edit field popup form.
-8. Newly added field
+1. WooCommerce > Checkout Form
+2. Add new field
+3. New field popup form
+4. Edit existing field
+5. Edit field popup form
+6. Rearrange fields (change field's display order)
+7. Reset to default settings
+8. Save changes.
 
 == Changelog ==
+= 1.4.6 =
+* Settings screen UI improved.
+* WordPress and WooCommerce compatible version updated.
+
 = 1.4.5 =
 * Enhanced Select(Select2) style issues fixed.
 * Settings screen popup button style issues fixed.

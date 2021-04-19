@@ -1,33 +1,54 @@
 <?php
 /**
- * Woo Checkout Field Editor Settings
+ * The admin-specific functionality of the plugin.
  *
- * @author   ThemeHigh
- * @category Admin
+ * @link       https://themehigh.com
+ *
+ * @package    woo-checkout-field-editor-pro
+ * @subpackage woo-checkout-field-editor-pro/admin
  */
 
-defined( 'ABSPATH' ) || exit;
+if(!defined('WPINC')){	die; }
 
-if(!class_exists('THWCFD_Settings')) :
+if(!class_exists('THWCFD_Admin')):
+ 
+class THWCFD_Admin {
+	private $plugin_name;
+	private $version;
 
-class THWCFD_Settings {
-	public function __construct() {
-		
+	/**
+	 * Initialize the class and set its properties.
+	 *
+	 * @since    2.9.0
+	 * @param    string    $plugin_name       The name of this plugin.
+	 * @param    string    $version    The version of this plugin.
+	 */
+	public function __construct( $plugin_name, $version ) {
+		$this->plugin_name = $plugin_name;
+		$this->version = $version;
+
+		//add_action('admin_notices', array($this, 'output_premium_version_notice'));
 	}
 	
 	public function enqueue_styles_and_scripts($hook) {
-		/*if(strpos($hook, 'woocommerce_page_checkout_form_designer') === false) {
-			return;
-		}*/
-		if(strpos($hook, 'page_checkout_form_designer') === false) {
-			return;
+		if(strpos($hook, 'page_checkout_form_designer') !== false) {
+			$debug_mode = apply_filters('thwcfd_debug_mode', false);
+			$suffix = $debug_mode ? '' : '.min';
+			
+			$this->enqueue_styles($suffix);
+			$this->enqueue_scripts($suffix);
 		}
-
-		$deps = array('jquery', 'jquery-ui-dialog', 'jquery-ui-sortable', 'jquery-tiptip', 'woocommerce_admin', 'selectWoo', 'wp-color-picker');
-
+	}
+	
+	private function enqueue_styles($suffix) {
 		wp_enqueue_style('woocommerce_admin_styles');
-		wp_enqueue_style('thwcfd-admin-style', THWCFD_ASSETS_URL . 'css/thwcfd-admin.css', THWCFD_VERSION);
-		wp_enqueue_script('thwcfd-admin-script', THWCFD_ASSETS_URL . 'js/thwcfd-admin.js', $deps, THWCFD_VERSION, true);
+		wp_enqueue_style('thwcfd-admin-style', THWCFD_ASSETS_URL_ADMIN . 'css/thwcfd-admin'. $suffix .'.css', $this->version);
+	}
+
+	private function enqueue_scripts($suffix) {
+		$deps = array('jquery', 'jquery-ui-dialog', 'jquery-ui-sortable', 'jquery-tiptip', 'woocommerce_admin', 'selectWoo', 'wp-color-picker');
+			
+		wp_enqueue_script('thwcfd-admin-script', THWCFD_ASSETS_URL_ADMIN . 'js/thwcfd-admin'. $suffix .'.js', $deps, $this->version, false);
 	}
 
 	public function wcfd_capability() {
@@ -42,9 +63,7 @@ class THWCFD_Settings {
 	
 	public function admin_menu() {
 		$capability = $this->wcfd_capability();
-		$this->screen_id = add_submenu_page('woocommerce', __('WooCommerce Checkout Form Designer', 'woo-checkout-field-editor-pro'), __('Checkout Form', 'woo-checkout-field-editor-pro'), $capability, 'checkout_form_designer', array($this, 'output_settings'));
-
-		//add_action('admin_print_scripts-'. $this->screen_id, array($this, 'enqueue_admin_scripts'));
+		$this->screen_id = add_submenu_page('woocommerce', __('WooCommerce Checkout Field Editor', 'woo-checkout-field-editor-pro'), __('Checkout Form', 'woo-checkout-field-editor-pro'), $capability, 'checkout_form_designer', array($this, 'output_settings'));
 	}
 	
 	public function add_screen_id($ids){
@@ -60,24 +79,13 @@ class THWCFD_Settings {
 		return $links;
 	}
 	
-	/*public function plugin_row_meta( $links, $file ) {
-		if(THWCFE_BASE_NAME == $file) {
-			$doc_link = esc_url('https://www.themehigh.com/help-guides/woocommerce-checkout-field-editor/');
-			$support_link = esc_url('https://www.themehigh.com/help-guides/');
-				
-			$row_meta = array(
-				'docs' => '<a href="'.$doc_link.'" target="_blank" aria-label="'.__('View plugin documentation', 'woo-checkout-field-editor-pro').'">'.__('Docs', 'woo-checkout-field-editor-pro').'</a>',
-				'support' => '<a href="'.$support_link.'" target="_blank" aria-label="'. __('Visit premium customer support', 'woo-checkout-field-editor-pro') .'">'. __('Premium support', 'woo-checkout-field-editor-pro') .'</a>',
-			);
-
-			return array_merge( $links, $row_meta );
+	public function output_premium_version_notice(){
+		$is_dismissed = get_transient('thwcfd_upgrade_notice_dismissed');
+		if($is_dismissed){
+			return;
 		}
-		return (array) $links;
-	}*/
-
-	private function output_premium_version_notice(){
 		?>
-        <div id="message" class="wc-connect updated thpladmin-notice">
+        <div id="message" class="notice notice-success is-dismissible thpladmin-notice" data-nonce="<?php echo wp_create_nonce( 'thwcfd_upgrade_notice'); ?>">
             <div class="squeezer">
             	<table>
                 	<tr>
@@ -93,7 +101,7 @@ class THWCFD_Settings {
                         </td>
                         <td>
                         	<a target="_blank" href="https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/">
-                            	<img src="<?php echo THWCFD_ASSETS_URL ?>css/upgrade-btn.png" />
+                            	<img src="<?php echo THWCFD_ASSETS_URL_ADMIN ?>css/upgrade-btn.png" />
                             </a>
                         </td>
                     </tr>
@@ -106,7 +114,13 @@ class THWCFD_Settings {
 	private function output_review_request_link(){
 		?>
 		<p>If you like our <strong>Checkout Field Editor</strong> plugin please leave us a <a href="https://wordpress.org/support/plugin/woo-checkout-field-editor-pro/reviews?rate=5#new-post" target="_blank" aria-label="five star" data-rated="Thanks :)">★★★★★</a> rating. A huge thanks in advance!</p>
-		<?php 
+		<?php
+
+		//If you find this plugin useful please show your support and rate it ★★★★★ on WordPress.org - much appreciated! :)
+	}
+
+	public function get_current_tab(){
+		return isset( $_GET['tab'] ) ? esc_attr( $_GET['tab'] ) : 'fields';
 	}
 	
 	public function output_settings(){
@@ -117,19 +131,21 @@ class THWCFD_Settings {
 
 		echo '<div class="thwcfd-wrap">';
 		if($tab === 'advanced_settings'){			
-			$advanced_settings = THWCFD_Settings_Advanced::instance();	
+			$advanced_settings = THWCFD_Admin_Settings_Advanced::instance();	
 			$advanced_settings->render_page();		
 		}else{
-			$general_settings = THWCFD_Settings_General::instance();	
-			$general_settings->render_page();
+			$general_settings = THWCFD_Admin_Settings_General::instance();	
+			$general_settings->init();
 		}
 		echo '</div">';
 	}
 
-	public function get_current_tab(){
-		return isset( $_GET['tab'] ) ? esc_attr( $_GET['tab'] ) : 'fields';
+	public function dismiss_thwcfd_upgrade_notice(){
+		if(! check_ajax_referer( 'thwcfd_upgrade_notice', 'security' )){
+			die();
+		}
+		set_transient('thwcfd_upgrade_notice_dismissed', true, 4 * WEEK_IN_SECONDS);
 	}
 }
 
 endif;
-

@@ -11,15 +11,22 @@
 
 defined( 'ABSPATH' ) || exit;
 
-if(!class_exists('THWCFD_Settings_General')):
+if(!class_exists('THWCFD_Admin_Settings_General')):
 
-class THWCFD_Settings_General {
+class THWCFD_Admin_Settings_General extends THWCFD_Admin_Settings{
 	protected static $_instance = null;
+
+	private $field_form = null;
+	private $field_form_props = array();
 
 	protected $tabs = '';
 	protected $sections = '';
 
 	public function __construct() {
+		parent::__construct();
+		$this->page_id    = 'fields';
+		$this->section_id = 'billing';
+
 		$this->tabs = array( 'fields' => 'Checkout Fields', 'advanced_settings' => 'Advanced Settings');
 		$this->sections = array('billing' => 'Billing Fields', 'shipping' => 'Shipping Fields', 'additional' => 'Additional Fields');
 	}
@@ -38,17 +45,22 @@ class THWCFD_Settings_General {
 		add_action('woocommerce_admin_order_data_after_shipping_address', array($this, 'order_data_after_shipping_address'), 20, 1);
 	}
 
+	public function init(){
+		$this->field_form   = new THWCFD_Admin_Form_Field();
+		$this->field_form_props = $this->field_form->get_field_form_props();
+
+		$this->render_page();
+	}
+
 	public function reset_to_default() {
 		delete_option('wc_fields_billing');
 		delete_option('wc_fields_shipping');
 		delete_option('wc_fields_additional');
-		echo '<div class="updated"><p>'. __('SUCCESS: Checkout fields successfully reset', 'woo-checkout-field-editor-pro') .'</p></div>';
+
+		return $this->print_notices('Checkout fields successfully reset', 'updated', true);
 	}
 
 	public function render_page(){
-		if(isset($_POST['reset_fields']))
-			echo $this->reset_to_default();	
-			
 		$this->output_tabs();
 		$this->output_sections();
 		$this->output_content();
@@ -102,8 +114,8 @@ class THWCFD_Settings_General {
 	
 		?>            
         <div class="wrap woocommerce"><div class="icon32 icon32-attributes" id="icon-woocommerce"><br /></div>
-		<form method="post" id="wcfd_checkout_fields_form" action="">
-        	<table id="thwcfd_checkout_fields" class="thpladmin_fields_table" cellspacing="0">
+		<form method="post" id="thwcfd_checkout_fields_form" action="">
+        	<table id="thwcfd_checkout_fields" class="wc_gateways widefat thpladmin_fields_table" cellspacing="0">
 				<thead>
                 	<tr><?php $this->render_actions_row($section); ?></tr>
                 	<tr><?php $this->render_checkout_fields_heading_row(); ?></tr>						
@@ -169,9 +181,7 @@ class THWCFD_Settings_General {
 			</table> 
         </form>
         <?php
-        $this->output_add_field_form_pp();
-		$this->output_edit_field_form_pp();
-		//$this->output_popup_form_field_fragments();		
+        $this->field_form->output_field_forms();
 	}
 
 	public function get_property_set_json($name, $field){
@@ -215,12 +225,12 @@ class THWCFD_Settings_General {
 			$result = THWCFD_Utils::update_fields($section, $fields);
 			
 			if($result == true) {
-				echo '<div class="updated"><p>'. __('Your changes were saved.', 'woo-checkout-field-editor-pro') .'</p></div>';
+				$this->print_notices('Your changes were saved.', 'updated');
 			}else {
-				echo '<div class="error"><p>'. __('Your changes were not saved due to an error (or you made none!).', 'woo-checkout-field-editor-pro') .'</p></div>';
+				$this->print_notices('Your changes were not saved due to an error (or you made none!).', 'error');
 			}
 		} catch (Exception $e) {
-			echo '<div class="error"><p>'. __('Your changes were not saved due to an error.', 'woo-checkout-field-editor-pro') .'</p></div>';
+			$this->print_notices('Your changes were not saved due to an error.', 'error');
 		}
 	}
 	
@@ -228,7 +238,7 @@ class THWCFD_Settings_General {
 		try {
 			$f_names = !empty( $_POST['f_name'] ) ? $_POST['f_name'] : array();	
 			if(empty($f_names)){
-				echo '<div class="error"><p> '. __('Your changes were not saved due to no fields found.', 'woo-checkout-field-editor-pro') .'</p></div>';
+				$this->print_notices('Your changes were not saved due to no fields found.', 'error');
 				return;
 			}
 			
@@ -265,17 +275,17 @@ class THWCFD_Settings_General {
 			$result = THWCFD_Utils::update_fields($section, $fields);
 
 			if($result == true) {
-				echo '<div class="updated"><p>'. __('Your changes were saved.', 'woo-checkout-field-editor-pro') .'</p></div>';
+				$this->print_notices('Your changes were saved.', 'updated');
 			}else {
-				echo '<div class="error"><p>'. __('Your changes were not saved due to an error (or you made none!).', 'woo-checkout-field-editor-pro') .'</p></div>';
+				$this->print_notices('Your changes were not saved due to an error (or you made none!).', 'error');
 			}
 		} catch (Exception $e) {
-			echo '<div class="error"><p>'. __('Your changes were not saved due to an error.', 'woo-checkout-field-editor-pro') .'</p></div>';
+			$this->print_notices('Your changes were not saved due to an error.', 'error');
 		}
 	}
 
 	private function prepare_field_from_posted_data($posted){
-		$field_props = $this->get_field_form_props();
+		$field_props = $this->field_form_props;
 		$field = array();
 		
 		foreach ($field_props as $pname => $prop) {
@@ -334,256 +344,6 @@ class THWCFD_Settings_General {
 		$field['custom'] = isset($posted['i_custom']) && $posted['i_custom'] ? 1 : 0;
 
 		return $field;
-	}
-
-	/******* ADD,EDIT Forms *******/
-	/*******************************/
-	public function get_field_types(){
-		return array(
-			'text'   => __('Text', 'woo-checkout-field-editor-pro'),
-			'password' => __('Password', 'woo-checkout-field-editor-pro'),
-			'email' => __('Email', 'woo-checkout-field-editor-pro'),
-			'tel' => __('Phone', 'woo-checkout-field-editor-pro'),
-			'select' => __('Select', 'woo-checkout-field-editor-pro'),
-			'textarea' => __('Textarea', 'woo-checkout-field-editor-pro'),
-			'radio' => __('Radio', 'woo-checkout-field-editor-pro'),
-		);
-	}
-
-	public function get_field_form_props(){
-		$field_types = $this->get_field_types();
-		
-		$validations = array(
-			'email' => 'Email',
-			'phone' => 'Phone',
-			'postcode' => 'Postcode',
-			'state' => 'State',
-			'number' => 'Number',
-		);
-
-		$display_style = array(
-			'full' => 'Full width',
-			'half_left' => 'Half width left',
-			'ha;lf_right' => 'Half width right',
-		);
-				
-		return array(
-			'type' 		  => array('type'=>'select', 'name'=>'type', 'label'=>'Type', 'required'=>1, 'options'=>$field_types, 
-								'onchange'=>'thwcfdFieldTypeChangeListner(this)'),
-			'name' 		  => array('type'=>'text', 'name'=>'name', 'label'=>'Name', 'required'=>1),
-			'label'       => array('type'=>'text', 'name'=>'label', 'label'=>'Label'),
-			'default'     => array('type'=>'text', 'name'=>'default', 'label'=>'Default Value'),
-			'placeholder' => array('type'=>'text', 'name'=>'placeholder', 'label'=>'Placeholder'),
-			//'options'     => array('type'=>'text', 'name'=>'options', 'label'=>'Options', 'placeholder'=>'Seperate options with pipe(|)'),
-			'class'       => array('type'=>'text', 'name'=>'class', 'label'=>'Class', 'placeholder'=>'Seperate classes with comma'),
-			'validate'    => array('type'=>'select', 'name'=>'validate', 'label'=>'Validation', 'options'=>$validations, 'multiple'=>1),
-			'disp_style' => array('type'=>'select', 'name'=>'disp_style', 'label'=>'Field Display', 'options'=>$display_style),
-						
-			'required' => array('type'=>'checkbox', 'name'=>'required', 'label'=>'Required', 'value'=>'1', 'checked'=>1),
-			//'clear'    => array('type'=>'checkbox', 'name'=>'clear', 'label'=>'Clear Row', 'value'=>'1', 'checked'=>1),
-			'enabled'  => array('type'=>'checkbox', 'name'=>'enabled', 'label'=>'Enabled', 'value'=>'1', 'checked'=>1),
-			
-			'show_in_email' => array('type'=>'checkbox', 'name'=>'show_in_email', 'label'=>'Display in Emails', 'value'=>'1', 'checked'=>1),
-			'show_in_order' => array('type'=>'checkbox', 'name'=>'show_in_order', 'label'=>'Display in Order Detail Pages', 'value'=>'1', 'checked'=>1),
-		);
-	}
-
-	private function output_add_field_form_pp(){
-		?>
-        <div id="thwcfd_new_field_form_pp" title="New Checkout Field" class="thpladmin-popup-wrapper">
-          <?php $this->output_popup_form_fields('new'); ?>
-        </div>
-        <?php
-	}
-		
-	private function output_edit_field_form_pp(){		
-		?>
-        <div id="thwcfd_edit_field_form_pp" title="Edit Checkout Field" class="thpladmin-popup-wrapper">
-          <?php $this->output_popup_form_fields('edit'); ?>
-        </div>
-        <?php
-	}
-
-	private function output_popup_form_fields($form_type){
-		$field_props = $this->get_field_form_props();
-
-		?>
-		<form method="post" id="thwcfd_<?php echo $form_type ?>_field_form" action="">
-          	<input type="hidden" name="f_action" value="<?php echo $form_type ?>" />
-          	<input type="hidden" name="i_autocomplete" value="" />
-          	<input type="hidden" name="i_priority" value="" />
-          	<input type="hidden" name="i_custom" value="" />
-          	<input type="hidden" name="i_oname" value="" />
-          	<input type="hidden" name="i_otype" value="" />
-          	<input type="hidden" name="i_options_json" value="" />
-
-          	<table width="100%">
-            	<tr>                
-                	<td colspan="2" class="err_msgs"></td>
-				</tr>
-            	<?php 
-            	$this->render_form_field_element($field_props['type']);
-            	$this->render_form_field_element($field_props['name']);
-            	$this->render_form_field_element($field_props['label']);
-            	$this->render_form_field_element($field_props['placeholder']);
-            	$this->render_form_field_element($field_props['default']);
-            	$this->render_form_field_element($field_props['class']);
-            	//$this->render_form_field_element($field_props['disp_style']);
-            	$this->render_form_field_element($field_props['validate']);
-            	//$this->render_form_field_element($field_props['options']);
-            	$this->render_form_element_h_spacing();
-            	$this->render_field_form_fragment_options();
-            	$this->render_form_element_h_spacing();
-
-            	?>
-            	<tr class="row-required">
-                	<td>&nbsp;</td>                     
-                    <td>
-                    	<?php 
-		            	$this->render_form_field_element($field_props['required']);
-		            	//$this->render_form_field_element($field_props['clear']);
-		            	$this->render_form_field_element($field_props['enabled']);
-		            	$this->render_form_field_element($field_props['show_in_email']);
-		            	$this->render_form_field_element($field_props['show_in_order']);
-		            	?>
-                    </td>
-                </tr>                       
-            </table>
-        </form>
-        <?php
-	}
-
-	public function render_form_field_element($props){
-		if(is_array($props)){
-			$type = isset($props['type']) ? $props['type'] : 'text';
-
-			if($type === 'select'){
-				$this->render_form_field_element_select($props);
-			}else if($type === 'radio'){
-				$this->render_form_field_element_radio($props);
-			}else if($type === 'checkbox'){
-				$this->render_form_field_element_checkbox($props);
-			}else{
-				$this->render_form_field_element_inputtext($props);
-			}
-		}
-	}
-
-	private function render_form_field_element_inputtext($props){
-		$name  = isset($props['name']) ? $props['name'] : '';
-		$fname = 'i_'.$name;
-		$label = isset($props['label']) ? __($props['label'], 'woo-checkout-field-editor-pro') : '';
-
-		$field_attr = 'name="'.$fname.'" value=""';
-		if(isset($props['placeholder']) && $props['placeholder']){
-			$field_attr .= ' placeholder="'.__($props['placeholder'], 'woo-checkout-field-editor-pro').'"';
-		}
-		$field_attr .= ' style="width:250px;"';
-		
-		?>
-		<tr class="<?php echo 'row-'.$name; ?>">                
-        	<td width="30%"><?php echo $label; ?></td>
-            <td><input type="text" <?php echo $field_attr; ?> /></td>
-		</tr>
-		<?php
-	}
-
-	private function render_form_field_element_select($props){
-		$name  = isset($props['name']) ? $props['name'] : '';
-		$fname = isset($props['multiple']) && $props['multiple'] ? 'i_'.$name.'[]' : 'i_'.$name;
-		$label = isset($props['label']) ? __($props['label'], 'woo-checkout-field-editor-pro') : '';
-		$options = isset($props['options']) ? $props['options'] : array();
-		$options = is_array($options) ? $options : $array();
-
-		$field_attr = 'name="'.$fname.'"';
-		if(isset($props['onchange']) && $props['onchange']){
-			$field_attr .= ' onchange="'.$props['onchange'].'"';
-		}
-
-		if(isset($props['placeholder']) && $props['placeholder']){
-			$field_attr .= ' data-placeholder="'.__($props['placeholder'], 'woo-checkout-field-editor-pro').'"';
-		}
-
-		if(isset($props['multiple']) && $props['multiple']){
-			$field_attr .= ' multiple="multiple"';
-			$field_attr .= ' class="thwcfd-enhanced-multi-select"';
-			$field_attr .= ' style="width:250px; height:30px;"';
-		}else{
-			$field_attr .= ' style="width:250px;"';
-		}
-
-		?>
-		<tr class="<?php echo 'row-'.$name; ?>">                
-        	<td width="30%"><?php echo $label; ?></td>
-            <td>
-            	<select <?php echo $field_attr; ?> >
-                <?php foreach($options as $key => $value){ ?>
-                	<option value="<?php echo trim($key); ?>"><?php echo $value; ?></option>
-                <?php } ?>
-                </select>
-            </td>
-		</tr>
-		<?php
-	}
-
-	private function render_form_field_element_radio($props){
-		$name  = isset($props['name']) ? $props['name'] : '';
-		$label = isset($props['label']) ? __($props['label'], 'woo-checkout-field-editor-pro') : '';
-		$options = isset($props['options']) ? $props['options'] : array();
-		$options = is_array($options) ? $options : $array();
-
-		?>
-		<tr class="<?php echo 'row-'.$name; ?>">                
-        	<td width="30%"><?php echo $label; ?></td>
-            <td>
-
-				<?php foreach($options as $key => $value){ ?>
-                	<input type="radio" name="<?php echo $name; ?>" value="<?php echo trim($key); ?>"> <?php echo $value; ?>
-                <?php } ?>
-            </td>
-		</tr>
-		<?php
-	}
-
-	private function render_form_field_element_checkbox($props){
-		$name  = isset($props['name']) ? $props['name'] : '';
-		$fname = 'i_'.$name;
-		$label = isset($props['label']) ? __($props['label'], 'woo-checkout-field-editor-pro') : '';
-
-		$field_attr = 'id="'.$fname.'" name="'.$fname.'" value="1"';
-		if(isset($props['checked']) && $props['checked']){
-			$field_attr .= ' checked="checked"';
-		}
-
-		?>
-		<input type="checkbox" <?php echo $field_attr; ?> />
-        <label for="<?php echo $fname; ?>"><?php echo $label; ?></label><br/>
-		<?php
-	}
-
-	private function render_field_form_fragment_options(){
-		?>
-		<tr class="row-options">
-			<td width="30%" valign="top"><?php _e('Options', 'woo-checkout-field-editor-pro'); ?></td>
-			<td>
-				<table width="100%" border="0" cellpadding="0" cellspacing="0" class="thwcfd-option-list thpladmin-dynamic-row-table"><tbody>
-					<tr>
-						<td style="width:150px;"><input type="text" name="i_options_key[]" placeholder="Option Value" style="width:140px;"/></td>
-						<td style="width:190px;"><input type="text" name="i_options_text[]" placeholder="Option Text" style="width:180px;"/></td>
-						<td class="action-cell"><a href="javascript:void(0)" onclick="thwcfdAddNewOptionRow(this)" class="btn btn-blue" title="Add new option">+</a></td>
-						<td class="action-cell"><a href="javascript:void(0)" onclick="thwcfdRemoveOptionRow(this)" class="btn btn-red" title="Remove option">x</a></td>
-						<td class="action-cell sort ui-sortable-handle"></td>
-					</tr>
-				</tbody></table>            	
-			</td>
-		</tr>
-        <?php
-	}
-
-	public function render_form_element_h_spacing($padding = 5, $colspan = 2){
-		?>
-        <tr><td colspan="<?php echo $colspan; ?>" style="padding-top:<?php echo $padding ?>px;"></td></tr>
-        <?php
 	}
 
 	/******* Display & Update Field Values *******/
@@ -657,6 +417,11 @@ class THWCFD_Settings_General {
 	}
 	
 	public function output_sections() {
+		$result = false;
+
+		if(isset($_POST['reset_fields']))
+			$result = $this->reset_to_default();	
+
 		$current_tab = $this->get_current_tab();
 		$current_section = $this->get_current_section();
 
@@ -673,6 +438,10 @@ class THWCFD_Settings_General {
 			echo '<li><a href="'. $url .'" class="'. ( $current_section == $id ? 'current' : '' ) .'">'. $label .'</a> '. (end( $array_keys ) == $id ? '' : '|') .' </li>';
 		}		
 		echo '</ul>';
+
+		if($result){
+			echo $result;
+		}
 	}	
 	
 	public function get_admin_url($tab = false, $section = false){

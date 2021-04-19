@@ -6,14 +6,14 @@
  * @since      1.3.6
  *
  * @package    woo-checkout-field-editor-pro
- * @subpackage woo-checkout-field-editor-pro/classes
+ * @subpackage woo-checkout-field-editor-pro/public
  */
 
 defined( 'ABSPATH' ) || exit;
 
-if(!class_exists('THWCFD_Checkout')) :
+if(!class_exists('THWCFD_Public_Checkout')) :
 
-class THWCFD_Checkout {
+class THWCFD_Public_Checkout {
 	public function __construct() {
 		
 	}
@@ -22,10 +22,12 @@ class THWCFD_Checkout {
 		if(is_checkout()){
 			$in_footer = apply_filters( 'thwcfd_enqueue_script_in_footer', true );
 			$deps = array('jquery', 'selectWoo');
-
-			wp_register_script('thwcfd-checkout-script', THWCFD_ASSETS_URL.'js/thwcfd-checkout.js', $deps, THWCFD_VERSION, $in_footer);
+			
+			$debug_mode = apply_filters('thwcfd_debug_mode', false);
+			$suffix = $debug_mode ? '' : '.min';
+			wp_register_script('thwcfd-checkout-script', THWCFD_ASSETS_URL_PUBLIC.'js/thwcfd-public' . $suffix . '.js', $deps, THWCFD_VERSION, $in_footer);
 			wp_enqueue_script('thwcfd-checkout-script');
-			wp_enqueue_style('thwcfd-checkout-style', THWCFD_ASSETS_URL . 'css/thwcfd-public.css', THWCFD_VERSION);
+			wp_enqueue_style('thwcfd-checkout-style', THWCFD_ASSETS_URL_PUBLIC . 'css/thwcfd-public' . $suffix . '.css', THWCFD_VERSION);
 
 			$wcfd_var = array(
 				'is_override_required' => $this->is_override_required_prop(),
@@ -500,4 +502,3 @@ class THWCFD_Checkout {
 }
 
 endif;
-

@@ -1,19 +1,18 @@
 <?php
 /**
- * Utils functions for woo checkout field editor.
+ * The common utility functionalities for the plugin.
  *
  * @link       https://themehigh.com
- * @since      1.3.6
+ * @since      1.5.0
  *
  * @package    woo-checkout-field-editor-pro
- * @subpackage woo-checkout-field-editor-pro/classes
+ * @subpackage woo-checkout-field-editor-pro/public
  */
-
-defined( 'ABSPATH' ) || exit;
+if(!defined('WPINC')){	die; }
 
 if(!class_exists('THWCFD_Utils')):
 
-class THWCFD_Utils {
+class THWCFD_Utils {	
 	const OPTION_KEY_ADVANCED_SETTINGS = 'thwcfd_advanced_settings';
 
 	public function __construct() {
