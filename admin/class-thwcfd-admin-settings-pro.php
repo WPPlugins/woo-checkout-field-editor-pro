@@ -64,7 +64,7 @@ class THWCFD_Admin_Settings_Pro extends THWCFD_Admin_Settings{
 		        <li>Create your own custom classes for styling the field</li>
 		    </ul>
 		    <p>
-		    	<a class="button big-button" target="_blank" href="https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/?utm_source=free&utm_medium=banner&utm_campaign=upgrade_button">Upgrade to Premium Version</a>
+		    	<a class="button big-button" target="_blank" href="https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/?utm_source=free&utm_medium=premium_tab&utm_campaign=wcfe_upgrade_link">Upgrade to Premium Version</a>
 		    	<a class="button big-button" target="_blank" href="https://flydemos.com/wcfe/?utm_source=free&utm_medium=banner&utm_campaign=trydemo" style="margin-left: 20px">Try Demo</a>
 			</p>
 		</div>

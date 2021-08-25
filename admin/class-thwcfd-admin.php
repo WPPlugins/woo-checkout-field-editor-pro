@@ -16,10 +16,6 @@ class THWCFD_Admin {
 	private $plugin_name;
 	private $version;
 
-	private const SHOW_REVIEW_REQUEST_NOTICE_AFTER = 10 * DAY_IN_SECONDS;
-	private const DISMISSED_REVIEW_REQUEST_NOTICE_LIFESPAN = 1 * YEAR_IN_SECONDS;
-	private const SKIP_REVIEW_REQUEST_NOTICE_LIFESPAN = 1 * DAY_IN_SECONDS;
-
 	/**
 	 * Initialize the class and set its properties.
 	 *
@@ -78,7 +74,7 @@ class THWCFD_Admin {
 	public function plugin_action_links($links) {
 		$settings_link = '<a href="'.admin_url('admin.php?page=checkout_form_designer').'">'. __('Settings', 'woo-checkout-field-editor-pro') .'</a>';
 		array_unshift($links, $settings_link);
-		$pro_link = '<a style="color:green; font-weight:bold" target="_blank" href="https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/?utm_source=wordpress&utm_medium=referral&utm_content=tracking">'. __('Get Pro', 'woo-checkout-field-editor-pro') .'</a>';
+		$pro_link = '<a style="color:green; font-weight:bold" target="_blank" href="https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/?utm_source=free&utm_medium=plugin_action_link&utm_campaign=wcfe_upgrade_link">'. __('Get Pro', 'woo-checkout-field-editor-pro') .'</a>';
 		array_push($links,$pro_link);
 		return $links;
 	}
@@ -102,7 +98,7 @@ class THWCFD_Admin {
 			$now = time();
 			$diff_seconds = $now - $thwcfd_since;
 
-			if($diff_seconds > apply_filters('thwcfd_show_review_request_notice_after', self::SHOW_REVIEW_REQUEST_NOTICE_AFTER)){
+			if($diff_seconds > apply_filters('thwcfd_show_review_request_notice_after', 10 * DAY_IN_SECONDS)){
 				$this->render_review_request_notice();
 			}
 		}
@@ -158,14 +154,14 @@ class THWCFD_Admin {
 		if(! check_ajax_referer( 'thwcfd_review_request_notice', 'security' )){
 			die();
 		}
-		set_transient('thwcfd_review_request_notice_dismissed', true, apply_filters('thwcfd_dismissed_review_request_notice_lifespan', self::DISMISSED_REVIEW_REQUEST_NOTICE_LIFESPAN));
+		set_transient('thwcfd_review_request_notice_dismissed', true, apply_filters('thwcfd_dismissed_review_request_notice_lifespan', 1 * YEAR_IN_SECONDS));
 	}
 
 	public function skip_thwcfd_review_request_notice(){
 		if(! check_ajax_referer( 'thwcfd_review_request_notice', 'security' )){
 			die();
 		}
-		set_transient('thwcfd_skip_review_request_notice', true, apply_filters('thwcfd_skip_review_request_notice_lifespan', self::SKIP_REVIEW_REQUEST_NOTICE_LIFESPAN));
+		set_transient('thwcfd_skip_review_request_notice', true, apply_filters('thwcfd_skip_review_request_notice_lifespan', 1 * DAY_IN_SECONDS));
 	}
 
 }
