@@ -70,49 +70,6 @@ class THWCFD_Admin {
 		return $links;
 	}
 
-	private function output_review_request_link() {
-		$is_dismissed = get_transient('thwcfd_review_request_notice_dismissed');
-		if($is_dismissed){
-			return;
-		}
-
-		$is_skipped = get_transient('thwcfd_skip_review_request_notice');
-		if($is_skipped){
-			return;
-		}
-
-		$thwcfd_since = get_option('thwcfd_since');
-		if(!$thwcfd_since){
-			$now = time();
-			update_option('thwcfd_since', $now, 'no');
-		}else{
-			$now = time();
-			$diff_seconds = $now - $thwcfd_since;
-
-			if($diff_seconds > apply_filters('thwcfd_show_review_request_notice_after', 10 * DAY_IN_SECONDS)){
-				$this->render_review_request_notice();
-			}
-		}
-		//If you find this plugin useful please show your support and rate it ★★★★★ on WordPress.org - much appreciated! :)
-	}
-
-	private function render_review_request_notice(){
-		?>
-		<div id="thwcfd_review_request_notice" class="notice notice-info is-dismissible  thpladmin-notice" data-nonce="<?php echo wp_create_nonce( 'thwcfd_review_request_notice'); ?>" data-action="dismiss_thwcfd_review_request_notice" style="display:none">
-			<h3><?php _e('Just wanted to say thank you for using Checkout Field Editor plugin in your store.', 'woo-checkout-field-editor-pro'); ?></h3>
-			<p><?php _e('We hope you had a great experience. Please leave us with your feedback to serve best to you and others. Cheers!', 'woo-checkout-field-editor-pro'); ?></p>
-			<p class="action-row">
-		        <button type="button" class="button button-primary" onclick="window.open('https://wordpress.org/support/plugin/woo-checkout-field-editor-pro/reviews?rate=5#new-post', '_blank')"><?php _e('Review Now', 'woo-checkout-field-editor-pro'); ?></button>
-		        <button type="button" class="button" onclick="thwcfdHideReviewRequestNotice(this)"><?php _e('Remind Me Later', 'woo-checkout-field-editor-pro'); ?></button>
-            	<span class="logo"><a target="_blank" href="https://www.themehigh.com">
-                	<img src="<?php echo esc_url(THWCFD_ASSETS_URL_ADMIN .'css/logo.svg'); ?>" />
-                </a></span>
-
-			</p>
-		</div>
-		<?php
-	}
-
 	public function get_current_tab(){
 		return isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'fields';
 	}
@@ -120,7 +77,6 @@ class THWCFD_Admin {
 	public function output_settings(){
 		echo '<div class="wrap">';
 		echo '<h2></h2>';
-		$this->output_review_request_link();
 
 		$tab = $this->get_current_tab();
 
@@ -142,22 +98,136 @@ class THWCFD_Admin {
 		echo '</div>';
 	}
 
-	public function dismiss_thwcfd_review_request_notice(){
-		$nonse = isset($_REQUEST['thwcfd_security_review_notice']) ? $_REQUEST['thwcfd_security_review_notice'] : false;
+	public function hide_thwcfd_admin_notice(){
+		$nonse = isset($_REQUEST['thwcfd_notice_security']) ? $_REQUEST['thwcfd_notice_security'] : false;
 		$capability = THWCFD_Utils::wcfd_capability();
-		if(!wp_verify_nonce($nonse, 'thwcfd_review_request_notice') || !current_user_can($capability)){
+		if(!wp_verify_nonce($nonse, 'thwcfd_notice_security') || !current_user_can($capability)){
 			die();
 		}
-		set_transient('thwcfd_review_request_notice_dismissed', true, apply_filters('thwcfd_dismissed_review_request_notice_lifespan', 1 * YEAR_IN_SECONDS));
+		set_transient('thwcfd_hide_admin_notice', true, apply_filters('thwcfd_hide_admin_notice_lifespan', 3 * MONTH_IN_SECONDS));
 	}
 
-	public function skip_thwcfd_review_request_notice(){
-		$nonse = isset($_REQUEST['thwcfd_security_review_notice']) ? $_REQUEST['thwcfd_security_review_notice'] : false;
+	public function skip_thwcfd_admin_notice(){
+		$nonse = isset($_REQUEST['thwcfd_notice_security']) ? $_REQUEST['thwcfd_notice_security'] : false;
 		$capability = THWCFD_Utils::wcfd_capability();
-		if(!wp_verify_nonce($nonse, 'thwcfd_review_request_notice') || !current_user_can($capability)){
+		if(!wp_verify_nonce($nonse, 'thwcfd_notice_security') || !current_user_can($capability)){
 			die();
 		}
-		set_transient('thwcfd_skip_review_request_notice', true, apply_filters('thwcfd_skip_review_request_notice_lifespan', 1 * DAY_IN_SECONDS));
+		set_transient('thwcfd_skip_admin_notice', true, apply_filters('thwcfd_skip_admin_notice_lifespan', 7 * DAY_IN_SECONDS));
+	}
+
+	public function dismissable_admin_notice(){
+
+		$thwcfd_since = get_option('thwcfd_since');
+		if(!$thwcfd_since){
+			$now = time();
+			update_option('thwcfd_since', $now, 'no');
+		}
+
+		if(!apply_filters('thwcfd_show_dismissable_admin_notice', true)){
+			return;
+		}
+
+		$is_hidden = get_transient('thwcfd_hide_admin_notice');
+		if($is_hidden){
+			return;
+		}
+
+		$is_skipped = get_transient('thwcfd_skip_admin_notice');
+		if($is_skipped){
+			return;
+		}
+
+		// $now = time();
+		// $diff_seconds = $now - $thwcfd_since;
+
+		// if($diff_seconds < apply_filters('thwcfd_show_admin_notice_after', 10 * DAY_IN_SECONDS)){
+		// 	return;
+		// }
+
+	    ?>
+	    <div class="notice notice-info thpladmin-notice is-dismissible" data-nonce="<?php echo wp_create_nonce( 'thwcfd_notice_security'); ?>">
+			<h3><?php _e('We heard you!', 'woo-checkout-field-editor-pro'); ?></h3>
+			<p><?php _e('The free version of Checkout Field Editor for WooCommerce plugin is now loaded with more field types and we would love to know how you feel about the improvements we made just for you. Help us to serve you and others best by simply leaving a genuine review.', 'woo-checkout-field-editor-pro'); ?></p>
+			<p class="action-row">
+		        <a href="#" onclick="window.open('https://wordpress.org/support/plugin/woo-checkout-field-editor-pro/reviews?rate=5#new-post', '_blank')" style="margin-right:16px; text-decoration: none"><span class="dashicons dashicons-external"></span> <?php _e("Yes, today", 'woo-checkout-field-editor-pro'); ?></a>
+
+		        <a href="#" onclick="thwcfdSkipAdminNotice(event, this)" style="margin-right:16px; text-decoration: none"><span class="dashicons dashicons-calendar-alt"></span> <?php _e('Maybe later', 'woo-checkout-field-editor-pro'); ?></a>
+
+		        <a href="#" onclick="thwcfdHideAdminNotice(event, this)" style="margin-right:16px; text-decoration: none"><span class="dashicons dashicons-no"></span> <?php _e("Nah, Never", 'woo-checkout-field-editor-pro'); ?></a>
+
+            	<span class="logo" style="float: right"><a target="_blank" href="https://www.themehigh.com">
+                	<img src="<?php echo esc_url(THWCFD_ASSETS_URL_ADMIN .'css/logo.svg'); ?>" style="height:18px;margin-top:4px;"/>
+                </a></span>
+			</p>
+	    </div>
+	    <?php		
+	}
+
+	function admin_notice_js_snippet(){
+		if(!apply_filters('thwcfd_dismissable_admin_notice_javascript', true)){
+			return;
+		}		
+		?>
+	    <script>
+			var thwcfd_dismissable_notice = (function($, window, document) {
+				'use strict';
+
+			$( document ).on( 'click', '.thpladmin-notice .notice-dismiss', function() {
+				var wrapper = $(this).closest('div.thpladmin-notice');
+				var nonce = wrapper.data("nonce");
+				var data = {
+					thwcfd_notice_security: nonce,
+					action: 'hide_thwcfd_admin_notice',
+				};
+				$.post( ajaxurl, data, function() {
+
+				});
+			});				
+
+				function skip_admin_notice(e, elm){
+					e.preventDefault();
+					var wrapper = $(elm).closest('div.thpladmin-notice');
+					var nonce = wrapper.data("nonce");
+					var data = {
+						thwcfd_notice_security: nonce,
+						action: 'skip_thwcfd_admin_notice',
+					};
+					$.post( ajaxurl, data, function() {
+
+					});
+					$(wrapper).hide(20);
+				}
+
+				function hide_admin_notice(e, elm){
+					e.preventDefault();
+					var wrapper = $(elm).closest('div.thpladmin-notice');
+					var nonce = wrapper.data("nonce");
+					var data = {
+						thwcfd_notice_security: nonce,
+						action: 'hide_thwcfd_admin_notice',
+					};
+					$.post( ajaxurl, data, function() {
+
+					});
+					$(wrapper).hide(20);
+				}
+				   				
+				return {
+					skipAdminNotice : skip_admin_notice,
+					hideAdminNotice : hide_admin_notice,
+			   	};
+			}(window.jQuery, window, document));	
+
+			function thwcfdSkipAdminNotice(e, elm){
+				thwcfd_dismissable_notice.skipAdminNotice(e, elm);
+			}
+
+			function thwcfdHideAdminNotice(e, elm){
+				thwcfd_dismissable_notice.hideAdminNotice(e, elm);
+			}	
+	    </script>
+	    <?php
 	}
 
 }

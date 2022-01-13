@@ -68,8 +68,11 @@ class THWCFD {
 		add_filter('woocommerce_screen_ids', array($plugin_admin, 'add_screen_id'));
 		add_filter('plugin_action_links_'.THWCFD_BASE_NAME, array($plugin_admin, 'plugin_action_links'));
 		//add_filter('plugin_row_meta', array($plugin_admin, 'plugin_row_meta'), 10, 2);
-		add_action('wp_ajax_dismiss_thwcfd_review_request_notice', array($plugin_admin, 'dismiss_thwcfd_review_request_notice'));
-		add_action('wp_ajax_skip_thwcfd_review_request_notice', array($plugin_admin, 'skip_thwcfd_review_request_notice'));
+		add_action('wp_ajax_hide_thwcfd_admin_notice', array($plugin_admin, 'hide_thwcfd_admin_notice'));
+		add_action('wp_ajax_skip_thwcfd_admin_notice', array($plugin_admin, 'skip_thwcfd_admin_notice'));
+
+		add_action('admin_notices', array($plugin_admin, 'dismissable_admin_notice'));
+		add_action('admin_footer', array($plugin_admin, 'admin_notice_js_snippet'), 9999);	
 
 		$themehigh_plugins = new THWCFD_Admin_Settings_Themehigh_Plugins();
 		add_action('wp_ajax_th_activate_plugin', array($themehigh_plugins, 'activate_themehigh_plugins'));

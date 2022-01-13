@@ -5,7 +5,7 @@ Tags: checkout field editor, woocommerce checkout field editor, checkout manager
 Requires at least: 4.9
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Checkout Field Editor (Checkout Manager) for WooCommerce - The best WooCommerce 
 == Description ==
 
 = Checkout Field Editor for WooCommerce =
-WooCommerce Checkout Field Editor (Checkout Manager) Plugin lets you add 7 different types of custom checkout fields to your Checkout page, blended with a simple and user-friendly interface.
+WooCommerce Checkout Field Editor (Checkout Manager) Plugin lets you add 13 different types of custom checkout fields to your Checkout page, blended with a simple and user-friendly interface.
 
 It  enables you to edit the default checkout fields of your WooCommerce platform, add new custom fields in the three sections (namely Billing, Shipping and Additional), edit, hide, or delete the default fields, change labels, rearrange checkout fields, validate the checkout fields, add custom css classes etc.
 
@@ -25,18 +25,24 @@ https://www.youtube.com/watch?v=_iKMe5lGIIM
 --------------------------------------------
 
 = Key Features =
-= ☞ Custom Checkout  field(s) =
-Add additional fields to your Checkout page using the Checkout Manager plugin. You can add seven different types of checkout fields in your WooCommerce checkout page and collect more information from the end-user. The various field types it supports include:
+= ☞ Custom Checkout  Field(s) =
+Add additional fields to your Checkout page using the Checkout Manager plugin. You can add thirteen different types of checkout fields in your WooCommerce checkout page and collect more information from the end-user. The various field types it supports include:
 
-	*	Text 
+	*	Text
+	*   Number
+	*   Hidden
 	*	Password
 	*	Email
 	*	Phone
-	*	Select
-	*	Textarea
 	*	Radio
+	*	Textarea
+	*	Select
+	*   Multi Select
+	*   Checkbox
+	*   Checkbox Group
+	*   Heading	
 
-= ☞ Edit field(s) =
+= ☞ Edit Field(s) =
 Edit the custom fields as per the varying business requirements, including the default ones. 
 
 = ☞ Delete Field(s) =
@@ -60,8 +66,11 @@ Validate the custom checkout fields (including the default ones), and never miss
 = ☞ Override Address Fields =
 By default, WooCommerce will change the address format based on the countries. Using this plugin, you can prevent the override address field properties and use the values set using the Checkout Manager plugin.
 
-= ☞ Reset to default fields =
+= ☞ Reset to Default Fields =
 Using this plugin, you can reset to the original state with the default fields on a single click.
+
+= ☞ Translate Ready to Other Language =
+The Checkout Field Editor plugin lets you translate to other languages as it is compatible with WPML, Polylang & Loco Translate translation plugins. To translate dynamic strings, use Polylang or WPML plugin.
 
 == 💎💎 Upgrade to Premium Version Now! ==
 The premium version of WooCommerce Checkout Field Editor (Checkout Manager) Plugin lets you add 17 different types of custom checkout fields and sections to your Checkout page, and make the best out of your Checkout form. 
@@ -249,6 +258,10 @@ Yes. There is a button 'reset to default fields' to go back to the WooCommerce d
 9. Locale override settings
 
 == Changelog ==
+= 1.5.2 =
+* Added WooCommerce 6.0.0 compatibility.
+* Added Number, Hidden, Multi-Select, Checkbox, Checkbox Group and Heading as new field types.
+
 = 1.5.1 =
 * Added WooCommerce 5.9.0 compatibility.
 
