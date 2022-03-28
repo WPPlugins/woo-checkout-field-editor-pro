@@ -230,6 +230,15 @@ class THWCFD_Admin {
 	    <?php
 	}
 
+	public function update_dismissable_notice_status(){
+		$is_hidden = get_transient('thwcfd_hide_admin_notice');
+		if($is_hidden){
+			$data = array('1.5.2');
+			update_option('thwcfd_notice_status', $data, 'no');
+			delete_transient('thwcfd_hide_admin_notice');
+		}
+	}
+
 }
 
 endif;
