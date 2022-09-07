@@ -175,7 +175,7 @@ class THWCFD_Admin {
 			$now = time();
 			update_option('thwcfd_since', $now, 'no' );
 		}
-
+		$thwcfd_since = $thwcfd_since ? $thwcfd_since : $now;
 		$render_time = apply_filters('thwcfd_show_review_banner_render_time' , 7 * DAY_IN_SECONDS);
 		$render_time = $thwcfd_since + $render_time;
 		if($now > $render_time ){
@@ -188,6 +188,14 @@ class THWCFD_Admin {
 
 		?>
         <style>
+        	.thwvsf-review-wrapper {
+                padding: 15px 28px 26px 10px !important;
+                margin-top: 35px;
+            }
+
+            #thwcfd_review_request_notice{
+                margin-bottom: 20px;
+            }
             .thwcfd-review-wrapper {
 			    padding: 15px 28px 26px 10px !important;
 			    margin-top: 35px;
@@ -200,13 +208,14 @@ class THWCFD_Admin {
 			}
 			.thwcfd-review-content p {
 			    padding-bottom: 14px;
+    			line-height: 1.4;
 			}
 			.thwcfd-notice-action{ 
 			    padding: 8px 18px 8px 18px;
-			    background: #fff;
-			    color: var(--primary-bg-color);
-			    border-radius: 5px;
-			    border: 1px solid  var(--primary-bg-color);
+                background: #fff;
+                color: #007cba;
+                border-radius: 5px;
+                border: 1px solid #007cba;
 			}
 			.thwcfd-notice-action.thwcfd-yes {
 			    background-color: #2271b1;
@@ -228,8 +237,9 @@ class THWCFD_Admin {
 			}
 			.thwcfd-notice-action {
 			    background-repeat: no-repeat;
-			    padding-left: 40px;
-			    background-position: 18px 8px;
+                padding-left: 40px;
+                background-position: 18px 8px;
+                cursor: pointer;
 			}
 			.thwcfd-yes{
 			    background-image: url(<?php echo THWCFD_URL; ?>admin/assets/css/tick.svg);

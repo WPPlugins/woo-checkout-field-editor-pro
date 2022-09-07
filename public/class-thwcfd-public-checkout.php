@@ -637,7 +637,7 @@ class THWCFD_Public_Checkout {
 			case 'checkbox' :
 
 				$field = '';
-				if($args['checked']){
+				if(isset($args['checked']) && $args['checked']){
 					$value = 1;
 				}else{
 					$value = 0;
