@@ -562,6 +562,11 @@ class THWCFD_Public_Checkout {
 
 
 	public function woo_form_field($field, $key, $args, $value = null){
+		
+		if(!is_checkout()){
+			return $field;
+		}
+
 		$field = '';
 
 		if ( $args['required'] ) {

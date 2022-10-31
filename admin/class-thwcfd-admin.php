@@ -67,6 +67,10 @@ class THWCFD_Admin {
 		array_unshift($links, $settings_link);
 		$pro_link = '<a style="color:green; font-weight:bold" target="_blank" href="https://www.themehigh.com/product/woocommerce-checkout-field-editor-pro/?utm_source=free&utm_medium=plugin_action_link&utm_campaign=wcfe_upgrade_link">'. __('Get Pro', 'woo-checkout-field-editor-pro') .'</a>';
 		array_push($links,$pro_link);
+
+		if (array_key_exists('deactivate', $links)) {
+		    $links['deactivate'] = str_replace('<a', '<a class="thwcfd-deactivate-link"', $links['deactivate']);
+		}
 		return $links;
 	}
 
@@ -138,6 +142,9 @@ class THWCFD_Admin {
 			return;
 		}
 
+		if ( !current_user_can( 'manage_options' ) ) {
+            return;
+        }
 		$current_screen = get_current_screen();
 		// if($current_screen->id !== 'woocommerce_page_checkout_form_designer'){
 		// 	return;
