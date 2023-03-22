@@ -223,7 +223,7 @@ class THWCFD_Public_Checkout {
 
 	public function shipping_fields($fields, $country){
 		if(is_wc_endpoint_url('edit-address')){
-			$fields = $this->prepare_address_fields(get_option('wc_fields_billing'), $country, $fields, 'billing');
+			$fields = $this->prepare_address_fields(get_option('wc_fields_shipping'), $country, $fields, 'shipping');
 			foreach ($fields as $key => $field) {
 				$value = get_user_meta(get_current_user_id(), $key , true);
 				if(isset($value) && !empty($value)){
