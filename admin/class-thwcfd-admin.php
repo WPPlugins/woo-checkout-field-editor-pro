@@ -15,6 +15,7 @@ if(!class_exists('THWCFD_Admin')):
 class THWCFD_Admin {
 	private $plugin_name;
 	private $version;
+	private $screen_id;
 
 	/**
 	 * Initialize the class and set its properties.
