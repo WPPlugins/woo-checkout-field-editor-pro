@@ -353,6 +353,8 @@ class THWCFD_Admin_Settings_General extends THWCFD_Admin_Settings{
 				}else if(($pname === 'label')){
 					//$pvalue = !empty($posted[$iname]) ? htmlentities(stripslashes($posted[$iname])) : "";
 					$pvalue = !empty($posted[$iname]) ? wp_unslash(wp_filter_post_kses($posted[$iname])) : "";
+				}else if($pname === 'title_type'){
+					$pvalue = in_array($posted[$iname], array('h1', 'h2', 'h3', 'h4', 'h5', 'h6'), true) ? $posted[$iname] : 'h3';
 				}else if(($pname === 'validate')){
 					$pvalue = !empty($posted[$iname]) ? (array) $posted[$iname] : array();
 					$pvalue = array_map( 'sanitize_key', $pvalue );
@@ -468,7 +470,7 @@ class THWCFD_Admin_Settings_General extends THWCFD_Admin_Settings{
 					if(!empty($value)){
 						$value = THWCFD_Utils::get_option_text($field, $value);
 						$label = isset($field['label']) && $field['label'] ? esc_html(THWCFD_Utils::translate_dynamic_text($field['label'], 'label')) : $name;
-						$html .= '<p><strong>'. esc_html($label) .':</strong><br/> '. wp_kses_post(wptexturize($value)) .'</p>';
+						$html .= '<p><strong>'. esc_html($label) .':</strong><br/> '. esc_html(wptexturize($value)) .'</p>';
 					}
 				}
 			}
